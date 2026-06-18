@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amanda Malskaitis Human Design Business Blueprint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pink:#ff8fc7; --pink-deep:#e95fa6; --teal:#5ad7d0; --teal-deep:#2bb3ab;
+  --violet:#9b6dff; --magenta:#ff6fb0;
+  --ink:#140f29; --ink-2:#1c1640; --panel:#211a47; --panel-2:#1a1438;
+  --text:#fbf7ff; --text-soft:#e4dcf5; --muted:#b3a4d2;
+  --gold:#ffd89b; --cream:#fdf7ef;
+  --line:rgba(255,180,225,0.16);
+  --line-2:rgba(120,200,220,0.18);
+  --grad:linear-gradient(120deg,#ff8fc7 0%,#9b6dff 50%,#5ad7d0 100%);
+  --grad-text:linear-gradient(110deg,#ffa6d4,#b98cff 55%,#6fe0d8);
+  --biz-grad:linear-gradient(120deg,rgba(255,143,199,.16),rgba(155,109,255,.12));
+  --biz-line:rgba(255,143,199,.4);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{font-family:'Outfit',sans-serif;background:var(--ink);color:var(--text);line-height:1.72;overflow-x:hidden}
+
+/* cosmic bg */
+.cosmos{position:fixed;inset:0;z-index:-3;background:
+  radial-gradient(ellipse 70% 50% at 12% 8%,rgba(255,143,199,.26),transparent 60%),
+  radial-gradient(ellipse 60% 50% at 88% 14%,rgba(90,215,208,.22),transparent 60%),
+  radial-gradient(ellipse 80% 60% at 50% 100%,rgba(155,109,255,.26),transparent 65%),
+  linear-gradient(180deg,#120c25 0%,#160f2e 45%,#0f0a20 100%);}
+.stars{position:fixed;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.star{position:absolute;border-radius:50%;background:#fff;animation:tw var(--d,4s) ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.12;transform:scale(.7)}50%{opacity:.85;transform:scale(1.25)}}
+.grid-overlay{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:54px 54px;}
+
+/* ===== LAYOUT: sidebar + content ===== */
+.shell{display:flex;min-height:100vh;max-width:1500px;margin:0 auto}
+.sidebar{width:300px;flex:0 0 300px;position:sticky;top:0;height:100vh;overflow-y:auto;
+  padding:30px 20px;border-right:1px solid var(--line);background:rgba(16,11,33,.6);backdrop-filter:blur(14px);scrollbar-width:thin}
+.sidebar::-webkit-scrollbar{width:6px}.sidebar::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:8px;cursor:pointer;transition:opacity .2s}
+.brand:hover{opacity:.82}
+.brand .logo{width:42px;height:42px;border-radius:13px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1.3rem;box-shadow:0 8px 24px -8px rgba(255,143,199,.6)}
+.brand .bt{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--text)}
+.brand .bt span{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-style:italic}
+.side-name{font-family:'Fraunces',serif;font-size:1.4rem;font-weight:400;margin:18px 0 4px;line-height:1.1}
+.side-sub{font-size:.78rem;color:var(--muted);margin-bottom:20px}
+.side-stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.side-stats .chip{font-size:.64rem;letter-spacing:.04em;padding:5px 9px;border-radius:999px;background:rgba(255,143,199,.1);border:1px solid var(--line);color:var(--text-soft)}
+.navlist{list-style:none;display:flex;flex-direction:column;gap:3px}
+.navlist button{width:100%;text-align:left;background:transparent;border:none;color:var(--text-soft);font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:500;
+  padding:11px 14px;border-radius:12px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:11px}
+.navlist button .nx{font-size:.66rem;color:var(--muted);font-variant-numeric:tabular-nums;min-width:18px}
+.navlist button:hover{background:rgba(255,143,199,.08);color:#fff}
+.navlist button.active{background:var(--grad);color:#1a1330;font-weight:600;box-shadow:0 8px 22px -10px rgba(255,143,199,.7)}
+.navlist button.active .nx{color:rgba(26,19,48,.7)}
+.side-cta{margin-top:24px;display:block;text-align:center;font-weight:600;font-size:.85rem;color:#1a1330;background:var(--grad);padding:12px;border-radius:12px;text-decoration:none;transition:transform .25s}
+.side-cta:hover{transform:translateY(-2px)}
+
+.content{flex:1;min-width:0;padding:0 0 80px}
+@media(min-width:981px){
+  /* desktop: each panel scrolls inside a fixed-height content column so one tall
+     panel can't keep growing the whole document (prevents the artifact frame from
+     repeatedly re-measuring/reloading on long tabs like Practices) */
+  .content{height:100vh;overflow-y:auto;padding-bottom:0;scroll-behavior:auto}
+}
+
+/* ===== SLIM STICKY IDENTITY BAR ===== */
+.idbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:14px 56px;border-bottom:1px solid var(--line);
+  background:rgba(18,12,37,.82);backdrop-filter:blur(16px)}
+.idbar .who{font-family:'Fraunces',serif;font-size:1.05rem;color:#fff;font-weight:400}
+.idbar .who b{font-style:italic;font-weight:500;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.idbar .pills{display:flex;flex-wrap:wrap;gap:7px;margin-left:auto}
+.idbar .pill{font-size:.66rem;letter-spacing:.06em;padding:5px 11px;border-radius:999px;background:rgba(255,143,199,.1);border:1px solid var(--line);color:var(--text-soft);white-space:nowrap}
+
+/* mobile top tabs (hidden on desktop) */
+.mobilebar{display:none}
+
+/* ===== PANELS ===== */
+.panels{padding:0}
+.panel{display:none;padding:46px 56px 30px}
+.panel.active{display:block;animation:fade .4s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.eyebrow2{font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;color:var(--pink);font-weight:700;margin-bottom:14px}
+.panel h2.title{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.04;letter-spacing:-.01em;margin-bottom:8px}
+.panel h2.title em{font-style:italic;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.panel .intro{font-size:1.12rem;line-height:1.75;color:var(--text);opacity:.92;max-width:1010px;margin:14px 0 8px}
+
+/* banner pull-quote */
+.banner{margin:30px 0;padding:22px 26px;border-left:3px solid;border-image:var(--grad) 1;
+  background:linear-gradient(120deg,rgba(255,143,199,.1),rgba(90,215,208,.06));border-radius:0 16px 16px 0}
+.banner p{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;line-height:1.4;color:#fff;margin:0}
+
+h3.sec{font-family:'Fraunces',serif;font-weight:400;font-size:1.7rem;margin:40px 0 8px;color:#fff}
+h4.sub{font-size:.74rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--teal);margin:30px 0 12px}
+p.body{color:var(--text-soft);margin-bottom:16px;font-size:1.08rem;line-height:1.8;max-width:1010px}
+p.body b{color:#fff;font-weight:600}
+em.i{font-style:italic;color:#fff}
+
+/* two-column card row */
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0}
+.bigcard{background:rgba(33,26,71,.5);border:1px solid var(--line);border-radius:20px;padding:30px;backdrop-filter:blur(8px)}
+.bigcard h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.5rem;color:#fff;margin-bottom:14px}
+.bigcard p{color:var(--text-soft);font-size:1rem;margin-bottom:13px}
+
+/* BUSINESS callout box */
+.bizbox{margin:26px 0;padding:26px 30px;border-radius:18px;border:1px solid var(--biz-line);
+  background:radial-gradient(ellipse at top left,rgba(255,143,199,.14),rgba(155,109,255,.05) 60%),rgba(33,20,55,.55)}
+.bizbox .tag{font-size:.92rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--pink);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.bizbox p{color:var(--text-soft);font-size:1.06rem;line-height:1.75;margin-bottom:12px}
+.bizbox p:last-child{margin-bottom:0}
+.bizbox p b{color:#fff}
+
+/* IN PRACTICE list */
+.practice{margin:24px 0;padding:26px 30px;border-radius:18px;border:1px solid var(--line);background:rgba(28,22,64,.4)}
+.practice .tag{font-size:.92rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.practice ul{list-style:none}
+.practice li{position:relative;padding:16px 0 16px 30px;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text-soft);font-size:1.05rem;line-height:1.7}
+.practice li:last-child{border-bottom:none}
+.practice li::before{content:"→";position:absolute;left:0;top:16px;color:var(--pink);font-weight:700}
+.practice li b{color:#fff;font-weight:600;display:block;margin-bottom:4px;font-size:1.08rem}
+.practice li b+br{display:none}
+.practice.stop li::before{content:"⛔";font-size:.95rem}
+.practice.start li::before{content:"✨";font-size:.95rem}
+
+/* spark bullets */
+ul.spark{list-style:none;margin:6px 0 18px;max-width:1010px}
+ul.spark li{position:relative;padding-left:28px;margin-bottom:12px;color:var(--text-soft);font-size:1.05rem;line-height:1.7}
+ul.spark li::before{content:"✦";position:absolute;left:0;top:1px;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;font-size:.85rem}
+ul.spark li b{color:#fff;font-weight:600}
+ol.steps{list-style:none;counter-reset:s;margin:6px 0 18px;max-width:1010px}
+ol.steps li{position:relative;padding-left:44px;margin-bottom:13px;color:var(--text-soft);font-size:1.02rem}
+ol.steps li b{color:#fff}
+ol.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:rgba(255,143,199,.12);border:1px solid var(--line);color:var(--pink);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center}
+
+/* sub-tabs */
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 26px;padding:7px;border-radius:16px;background:rgba(28,22,64,.5);border:1px solid var(--line);width:fit-content;max-width:100%}
+.subtab{font-family:'Outfit',sans-serif;font-size:.85rem;font-weight:500;color:var(--text-soft);background:transparent;border:none;padding:9px 18px;border-radius:11px;cursor:pointer;transition:all .25s;display:flex;align-items:center;gap:7px}
+.subtab:hover{color:#fff}
+.subtab.active{background:var(--grad);color:#1a1330;font-weight:600}
+.subpanel{display:none}
+.subpanel.active{display:block;animation:fade .35s ease}
+
+/* expandable */
+.exp{border:1px solid var(--line);border-radius:16px;margin:12px 0;overflow:hidden;background:rgba(33,26,71,.4)}
+.exp summary{cursor:pointer;padding:18px 22px;font-weight:600;color:#fff;list-style:none;display:flex;align-items:center;gap:14px;transition:background .25s;font-size:1.05rem}
+.exp summary::-webkit-details-marker{display:none}
+.exp summary:hover{background:rgba(255,143,199,.07)}
+.exp summary .pl{margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:rgba(255,143,199,.12);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--pink);font-size:1.2rem;transition:transform .3s}
+.exp[open] summary .pl{transform:rotate(45deg)}
+.exp summary .meta{font-size:.72rem;color:var(--muted);font-weight:400;margin-left:8px}
+.exp .inner{padding:2px 22px 22px;color:var(--text-soft)}
+.exp .inner h5{color:var(--teal);font-size:.92rem;letter-spacing:.12em;text-transform:uppercase;margin:18px 0 8px}
+.exp .inner p{margin-bottom:12px;font-size:1.04rem;line-height:1.75}
+.exp .inner p b{color:#fff}
+.exp .inner ul{list-style:none;margin:6px 0 10px}
+.exp .inner ul li{position:relative;padding-left:22px;margin-bottom:9px;font-size:1rem}
+.exp .inner ul li::before{content:"✦";position:absolute;left:0;color:var(--pink);font-size:.8rem}
+
+/* mantra / quote boxes */
+.mantra{text-align:center;background:var(--biz-grad);border:1px solid var(--biz-line);border-radius:18px;padding:26px;margin:24px 0}
+.mantra .tag{font-size:.88rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px}
+.mantra .txt{font-family:'Fraunces',serif;font-style:italic;font-size:1.2rem;color:#fff}
+.feel{background:linear-gradient(120deg,rgba(155,109,255,.14),rgba(90,215,208,.1));border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin:18px 0;font-family:'Fraunces',serif;font-style:italic;font-size:1.1rem;line-height:1.5;color:#f0e8ff}
+
+/* chips / tags */
+.chips{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 6px}
+.chips .c{font-size:.85rem;padding:7px 15px;border-radius:999px;background:rgba(255,143,199,.08);border:1px solid var(--biz-line);color:var(--text-soft)}
+
+/* cardgrid */
+.cardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:22px 0}
+.minicard{background:rgba(33,26,71,.5);border:1px solid var(--line);border-radius:16px;padding:22px;transition:transform .3s,border-color .3s}
+.minicard:hover{transform:translateY(-5px);border-color:var(--pink)}
+.minicard .ix{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.minicard .nm{font-family:'Fraunces',serif;font-size:1.3rem;color:#fff;margin:6px 0 6px}
+.minicard .ds{font-size:.92rem;color:var(--text-soft)}
+
+/* before/after + swap */
+.ba,.swap{display:grid;grid-template-columns:1fr 1fr;border-radius:16px;overflow:hidden;border:1px solid var(--line);margin:22px 0;max-width:900px}
+.ba .h,.swap .h{padding:13px 18px;font-weight:700;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.ba .h.b{background:rgba(155,109,255,.16);color:var(--violet)}
+.ba .h.a{background:linear-gradient(120deg,rgba(255,143,199,.2),rgba(90,215,208,.16));color:var(--pink)}
+.swap .h.i{background:rgba(155,109,255,.16);color:var(--violet)}
+.swap .h.s{background:linear-gradient(120deg,rgba(255,216,155,.18),rgba(255,143,199,.16));color:var(--gold)}
+.ba .c,.swap .c{padding:13px 18px;font-size:.95rem;color:var(--text-soft);border-top:1px solid var(--line)}
+.ba .c.left,.swap .c.left{border-right:1px solid var(--line)}
+.swap .c.say{font-style:italic;color:#f2ebff}
+
+/* funnel */
+.funnel{display:flex;flex-direction:column;gap:10px;margin:22px 0;max-width:880px}
+.fstep{background:rgba(33,26,71,.5);border:1px solid var(--line);border-left:3px solid;border-image:var(--grad) 1;border-radius:0 14px 14px 0;padding:16px 20px}
+.fstep .l{font-weight:700;color:#fff;font-size:.98rem;margin-bottom:3px}
+.fstep .d{font-style:italic;color:var(--text-soft);font-size:.92rem}
+
+/* revenue */
+.rev{background:rgba(33,26,71,.5);border:1px solid var(--biz-line);border-radius:16px;padding:22px 26px;margin:16px 0;max-width:760px}
+.rev .rt{font-family:'Fraunces',serif;font-size:1.2rem;color:#fff;margin-bottom:12px}
+.rev .line{color:var(--text-soft);margin-bottom:7px;font-size:.98rem;display:flex;justify-content:space-between;gap:16px;border-bottom:1px dashed rgba(255,255,255,.08);padding-bottom:7px}
+.rev .line span:last-child{color:#fff;white-space:nowrap}
+.rev .total{color:#fff;font-weight:700;margin-top:10px;font-size:1.1rem;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+
+/* formula */
+.formula{margin:18px 0;max-width:880px}
+.formula .step{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid rgba(255,255,255,.06)}
+.formula .step:last-child{border-bottom:none}
+.formula .lab{display:inline-block;font-weight:700;letter-spacing:.1em;color:var(--violet);font-size:.78rem;margin-bottom:6px}
+.formula .ex{font-style:italic;color:var(--gold)}
+
+/* prompt */
+.prompt{background:rgba(28,22,64,.5);border:1px solid var(--line);border-radius:16px;padding:22px;margin:16px 0;max-width:880px}
+.prompt .pt{display:flex;align-items:center;gap:8px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:12px}
+.prompt .ptext{font-style:italic;color:#f0e8ff;background:rgba(155,109,255,.08);border-radius:12px;padding:16px 18px;margin-bottom:14px;font-size:1rem;line-height:1.55}
+.prompt button{font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;color:#1a1330;background:var(--grad);border:none;padding:9px 20px;border-radius:999px;cursor:pointer;transition:transform .25s}
+.prompt button:hover{transform:translateY(-2px)}
+.prompt button.copied{background:var(--teal)}
+
+/* whole chart numbered */
+.bignum{display:flex;gap:22px;margin:28px 0;align-items:flex-start}
+.bignum .n{font-family:'Fraunces',serif;font-size:2.4rem;line-height:1;color:transparent;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;flex:0 0 auto;opacity:.8}
+.bignum .bd h3{font-family:'Fraunces',serif;font-weight:400;font-size:1.4rem;color:#fff;margin-bottom:8px}
+.bignum .bd p{color:var(--text-soft);font-size:1rem}
+
+/* CTA + footer */
+.cta{text-align:center;margin:50px 0 10px;padding:50px 30px;background:var(--biz-grad);border:1px solid var(--biz-line);border-radius:24px}
+.cta h3{font-family:'Fraunces',serif;font-weight:300;font-size:2.3rem;margin-bottom:12px}
+.cta p{color:var(--text-soft);max-width:560px;margin:0 auto 26px}
+.cta a{display:inline-block;font-weight:600;color:#1a1330;background:var(--grad);padding:15px 36px;border-radius:999px;text-decoration:none;transition:transform .3s}
+.cta a:hover{transform:translateY(-3px)}
+footer{text-align:center;padding:36px 24px 10px;color:var(--muted);font-size:.84rem}
+footer .sig{font-family:'Fraunces',serif;font-style:italic;font-size:1.3rem;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+
+/* bodygraph block */
+.bg-wrap{display:flex;flex-wrap:wrap;gap:30px;align-items:center;margin:26px 0;
+  background:rgba(28,22,64,.4);border:1px solid var(--line);border-radius:20px;padding:26px 30px}
+.bg-svg{flex:0 0 auto}
+.bg-legend{font-size:.92rem;color:var(--text-soft);max-width:340px;flex:1 1 240px}
+.bg-legend h4{font-family:'Fraunces',serif;font-weight:400;font-size:1.25rem;color:#fff;margin-bottom:12px}
+.bg-legend .row{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.bg-legend .sw{width:16px;height:16px;border-radius:5px;flex:0 0 auto;margin-top:3px}
+.bg-legend .sw.def{background:var(--grad)}
+.bg-legend .sw.undef{background:transparent;border:1.5px solid var(--pink)}
+.bg-legend .row b{color:#fff;font-weight:600}
+.bg-legend .note{margin-top:6px;font-size:.8rem;color:var(--muted)}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:980px){
+  .shell{flex-direction:column}
+  .sidebar{display:none}
+  .mobilebar{display:block;position:sticky;top:0;z-index:60;background:rgba(16,11,33,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+  .mobilebar .mbrand{display:flex;align-items:center;gap:10px;padding:12px 18px 6px}
+  .mobilebar .mbrand .logo{width:32px;height:32px;border-radius:10px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:1rem}
+  .mobilebar .mbrand .t{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#fff}
+  .mobilebar .mwho{font-family:'Fraunces',serif;font-size:1rem;line-height:1.4;color:#fff;padding:2px 18px 10px}
+  .mobilebar .mwho b{font-style:italic;font-weight:500;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  .mtabs{display:flex;gap:6px;overflow-x:auto;padding:0 14px 12px;scrollbar-width:none}
+  .mtabs::-webkit-scrollbar{display:none}
+  .mtab{flex:0 0 auto;font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:500;color:var(--text-soft);background:rgba(255,143,199,.06);border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:all .25s}
+  .mtab.active{background:var(--grad);color:#1a1330;font-weight:600;border-color:transparent}
+  /* hide the in-content identity bar on mobile (shown in mobilebar instead) */
+  .idbar{display:none}
+  .panel{padding:30px 22px 20px}
+  .duo{grid-template-columns:1fr}
+  .ba,.swap{grid-template-columns:1fr}
+  .ba .c.left,.swap .c.left{border-right:none}
+  .bg-wrap{padding:20px}
+  /* page sub-tabs become a dropdown on mobile */
+  .subtabs{display:none}
+  .subnav-select{display:block}
+}
+@media(max-width:560px){
+  .panel h2.title{font-size:1.9rem}
+  .banner p{font-size:1.1rem}
+}
+/* sub-tab dropdown (mobile only) */
+.subnav-select{display:none;position:relative;margin:8px 0 24px;max-width:100%}
+.subnav-select select{
+  -webkit-appearance:none;appearance:none;width:100%;
+  font-family:'Outfit',sans-serif;font-size:1rem;font-weight:600;
+  color:#1a1330;background:var(--grad);border:none;
+  padding:14px 44px 14px 18px;border-radius:14px;cursor:pointer;
+  box-shadow:0 8px 22px -10px rgba(155,109,255,.6)}
+.subnav-select::after{content:"▾";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:#1a1330;font-size:1.1rem;pointer-events:none;font-weight:700}
+.subnav-select select option{background:#fff;color:#1a1326}
+.toTop{position:fixed;bottom:22px;right:22px;width:46px;height:46px;border-radius:50%;background:var(--grad);border:none;color:#1a1330;font-size:1.1rem;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;z-index:70;box-shadow:0 10px 26px -10px rgba(255,143,199,.7)}
+.toTop.show{opacity:1;pointer-events:auto}.toTop:hover{transform:translateY(-4px)}
+/* ===== HOME / LANDING SCREEN ===== */
+/* layout only applies when active; default .panel{display:none} still hides it otherwise */
+.panel.home.active{min-height:calc(100vh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 40px}
+.home .home-mark{width:74px;height:74px;border-radius:20px;background:var(--grad);display:flex;align-items:center;justify-content:center;font-size:2rem;box-shadow:0 18px 40px -14px rgba(155,109,255,.6);margin-bottom:30px}
+.home .home-welcome{font-size:.82rem;letter-spacing:.34em;text-transform:uppercase;color:#8a3fb0;font-weight:700;margin-bottom:18px}
+.home h1{font-family:'Fraunces',serif;font-weight:300;font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.04;letter-spacing:-.015em;color:#1a1326;margin-bottom:6px;max-width:16ch}
+.home h1 em{font-style:italic;background:var(--grad-text);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.home .home-sub{font-family:'Fraunces',serif;font-size:clamp(1.15rem,2.6vw,1.5rem);color:#3a2d4e;margin:14px 0 6px;font-style:italic}
+.home .home-type{display:inline-flex;align-items:center;gap:9px;margin:22px 0 4px;padding:10px 20px;border-radius:999px;background:rgba(138,63,176,.08);border:1px solid rgba(138,63,176,.25);font-size:1rem;font-weight:600;color:#5a3a82}
+.home .home-line{font-size:1.1rem;line-height:1.7;color:#2a2236;max-width:540px;margin:18px auto 4px}
+.home .home-start{margin-top:36px;display:inline-flex;align-items:center;gap:10px;font-family:'Outfit',sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.04em;color:#1a1330;background:var(--grad);border:none;padding:18px 44px;border-radius:999px;cursor:pointer;box-shadow:0 16px 36px -12px rgba(155,109,255,.7);transition:transform .25s,box-shadow .25s}
+.home .home-start:hover{transform:translateY(-3px);box-shadow:0 22px 44px -12px rgba(155,109,255,.8)}
+.home .home-hint{margin-top:18px;font-size:.9rem;color:#6b5a82}
+.home .home-hint b{color:#8a3fb0}
+@media(max-width:980px){
+  .panel.home.active{min-height:calc(100vh - 220px);padding:48px 26px}
+  .home .home-mark{width:60px;height:60px;font-size:1.6rem;margin-bottom:22px}
+}
+
+/* ============================================================
+   LIGHT READING THEME — main content area only
+   White → light-purple gradient panels with black text.
+   Sidebar + idbar stay dark for contrast.
+   ============================================================ */
+.content{background:linear-gradient(160deg,#ffffff 0%,#f7f3ff 38%,#efe7fb 100%)}
+.panel{color:#1a1326}
+/* headings */
+.panel .eyebrow2{color:#8a3fb0}
+.panel h2.title{color:#1a1326}
+.panel h2.title em{background:linear-gradient(110deg,#b3479a,#7a4fd0 55%,#2f8f88);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.panel .intro{color:#241b33;opacity:1}
+.panel h3.sec{color:#241032}
+.panel h4.sub{color:#1f8a82}
+/* body copy */
+.panel p.body{color:#2a2236}
+.panel p.body b{color:#000}
+.panel em.i{color:#1a1326}
+/* spark + step bullets */
+.panel ul.spark li{color:#2a2236}
+.panel ul.spark li b{color:#000}
+.panel ul.spark li::before{background:linear-gradient(110deg,#b3479a,#7a4fd0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.panel ol.steps li{color:#2a2236}
+.panel ol.steps li b{color:#000}
+.panel ol.steps li::before{background:rgba(138,63,176,.12);border-color:rgba(138,63,176,.3);color:#8a3fb0}
+/* banner pull-quote */
+.panel .banner{background:linear-gradient(120deg,rgba(179,71,154,.12),rgba(90,215,208,.1));border-radius:0 16px 16px 0}
+.panel .banner p{color:#241032}
+/* big cards */
+.panel .bigcard{background:rgba(255,255,255,.7);border-color:rgba(138,63,176,.18);box-shadow:0 8px 24px -16px rgba(80,40,120,.4)}
+.panel .bigcard h3{color:#241032}
+.panel .bigcard p{color:#2a2236}
+/* biz callout */
+.panel .bizbox{background:radial-gradient(ellipse at top left,rgba(179,71,154,.1),rgba(122,79,208,.05) 60%),rgba(255,255,255,.72);border-color:rgba(179,71,154,.32)}
+.panel .bizbox .tag{color:#b3479a}
+.panel .bizbox p{color:#2a2236}
+.panel .bizbox p b{color:#000}
+/* practice list */
+.panel .practice{background:rgba(255,255,255,.66);border-color:rgba(138,63,176,.16)}
+.panel .practice li{color:#2a2236;border-bottom-color:rgba(40,20,60,.1)}
+.panel .practice li b{color:#000}
+.panel .practice .tag{color:#9a6b00}
+.panel .practice.stop .tag{color:#b3479a}
+/* expandables */
+.panel .exp{background:rgba(255,255,255,.66);border-color:rgba(138,63,176,.18)}
+.panel .exp summary{color:#1a1326}
+.panel .exp summary:hover{background:rgba(179,71,154,.06)}
+.panel .exp summary .pl{background:rgba(138,63,176,.12);border-color:rgba(138,63,176,.3);color:#8a3fb0}
+.panel .exp summary .meta{color:#6b5a82}
+.panel .exp .inner{color:#2a2236}
+.panel .exp .inner h5{color:#1f8a82}
+.panel .exp .inner p{color:#2a2236}
+.panel .exp .inner p b{color:#000}
+.panel .exp .inner ul li{color:#2a2236}
+.panel .exp .inner ul li::before{color:#b3479a}
+/* mantra / feel boxes */
+.panel .mantra{background:linear-gradient(120deg,rgba(179,71,154,.1),rgba(122,79,208,.07));border-color:rgba(179,71,154,.3)}
+.panel .mantra .tag{color:#9a6b00}
+.panel .mantra .txt{color:#241032}
+.panel .feel{background:linear-gradient(120deg,rgba(122,79,208,.1),rgba(90,215,208,.1));border-color:rgba(138,63,176,.2);color:#241032}
+/* chips */
+.panel .chips .c{background:rgba(179,71,154,.08);border-color:rgba(179,71,154,.3);color:#2a2236}
+/* mini cards */
+.panel .minicard{background:rgba(255,255,255,.72);border-color:rgba(138,63,176,.18)}
+.panel .minicard:hover{border-color:#b3479a}
+.panel .minicard .ix{color:#1f8a82}
+.panel .minicard .nm{color:#241032}
+.panel .minicard .ds{color:#2a2236}
+/* before/after + swap tables */
+.panel .ba,.panel .swap{border-color:rgba(138,63,176,.22)}
+.panel .ba .h.b,.panel .swap .h.i{background:rgba(122,79,208,.14);color:#6a3fc0}
+.panel .ba .h.a{background:linear-gradient(120deg,rgba(179,71,154,.16),rgba(90,215,208,.14));color:#b3479a}
+.panel .swap .h.s{background:linear-gradient(120deg,rgba(255,200,90,.2),rgba(179,71,154,.14));color:#9a6b00}
+.panel .ba .c,.panel .swap .c{color:#2a2236;border-top-color:rgba(138,63,176,.16)}
+.panel .ba .c.left,.panel .swap .c.left{border-right-color:rgba(138,63,176,.16)}
+.panel .swap .c.say{color:#1a1326}
+/* revenue cards */
+.panel .rev{background:rgba(255,255,255,.7);border-color:rgba(179,71,154,.3)}
+.panel .rev .rt{color:#241032}
+.panel .rev .line{color:#2a2236;border-bottom-color:rgba(40,20,60,.12)}
+.panel .rev .line span:last-child{color:#000}
+.panel .rev .total{background:linear-gradient(110deg,#b3479a,#7a4fd0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+/* formula */
+.panel .formula .step{border-bottom-color:rgba(40,20,60,.1)}
+.panel .formula .lab{color:#6a3fc0}
+.panel .formula .ex{color:#9a6b00}
+/* prompt box */
+.panel .prompt{background:rgba(255,255,255,.7);border-color:rgba(138,63,176,.2)}
+.panel .prompt .pt{color:#1f8a82}
+.panel .prompt .ptext{background:rgba(122,79,208,.08);color:#241032}
+/* CTA + footer */
+.panel .cta{background:linear-gradient(120deg,rgba(179,71,154,.12),rgba(122,79,208,.08));border-color:rgba(179,71,154,.3)}
+.panel .cta h3{color:#241032}
+.panel .cta p{color:#2a2236}
+.panel footer{color:#6b5a82}
+/* sub-tabs on light bg */
+.panel .subtabs{background:rgba(255,255,255,.66);border-color:rgba(138,63,176,.2)}
+.panel .subtab{color:#4a3a5e}
+.panel .subtab:hover{color:#1a1326}
+.panel .subtab.active{color:#fff}
+/* tab instruction hint */
+.tabhint{display:flex;align-items:center;gap:9px;margin:18px 0 4px;font-size:.95rem;font-weight:600;color:#8a3fb0}
+.tabhint .ar{font-size:1.1rem;line-height:1}
+@media(max-width:980px){
+  .content{background:linear-gradient(170deg,#ffffff 0%,#f5f0ff 45%,#ece3fa 100%)}
+}
+/* ===== PRACTICE CARDS (6-card grid) ===== */
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.pcard{background:rgba(255,255,255,.66);border:1px solid rgba(138,63,176,.18);border-radius:20px;padding:26px 26px 24px;box-shadow:0 8px 24px -18px rgba(80,40,120,.4);transition:transform .3s,border-color .3s}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(179,71,154,.45)}
+.pcard .plabel{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#8a3fb0;margin-bottom:10px}
+.pcard .ptitle{font-family:'Fraunces',serif;font-weight:400;font-size:1.5rem;color:#1a1326;margin-bottom:14px;line-height:1.15}
+.pcard ul{list-style:none;margin:0;padding:0}
+.pcard li{position:relative;padding-left:20px;margin-bottom:13px;color:#3a3150;font-size:1rem;line-height:1.6}
+.pcard li:last-child{margin-bottom:0}
+.pcard li::before{content:"·";position:absolute;left:4px;top:-2px;color:#b3479a;font-weight:700;font-size:1.3rem}
+.pcard li b{color:#1a1326;font-weight:600}
+@media(max-width:1100px){.pgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.pgrid{grid-template-columns:1fr}}
+/* ===== EFT TAPPING SECTION ===== */
+.eft-intro{background:linear-gradient(120deg,rgba(122,79,208,.1),rgba(90,215,208,.1));border:1px solid rgba(138,63,176,.22);border-radius:18px;padding:24px 28px;margin:22px 0;max-width:1010px}
+.eft-intro p{color:#2a2236;font-size:1.04rem;line-height:1.75;margin:0 0 10px}
+.eft-intro p:last-child{margin:0}
+.eft-intro b{color:#1a1326}
+.eft-points{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;max-width:1010px}
+.eft-points .pt{font-size:.82rem;font-weight:600;color:#5a3a82;background:rgba(138,63,176,.08);border:1px solid rgba(138,63,176,.25);border-radius:999px;padding:7px 14px}
+.eft-box{border:1px solid rgba(138,63,176,.18);border-radius:16px;margin:10px 0 6px;background:rgba(255,255,255,.66);overflow:hidden;max-width:1010px}
+.eft-row{display:flex;gap:16px;padding:13px 22px;border-bottom:1px solid rgba(138,63,176,.1)}
+.eft-row:last-child{border-bottom:none}
+.eft-row .ename{flex:0 0 120px;font-family:'Fraunces',serif;font-size:1rem;font-weight:700;background:linear-gradient(110deg,#d6357f,#7a3fd0 52%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0;line-height:1.5}
+.eft-row .eline{flex:1;color:#2a2236;font-size:1.02rem;line-height:1.6;font-style:italic}
+.eft-setup{border:1px solid rgba(179,71,154,.3);border-radius:16px;margin:10px 0 6px;padding:18px 22px;background:linear-gradient(120deg,rgba(179,71,154,.08),rgba(122,79,208,.05));max-width:1010px}
+.eft-setup .ename{font-family:'Fraunces',serif;font-size:1.05rem;font-weight:700;background:linear-gradient(110deg,#d6357f,#7a3fd0 52%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0;display:block;margin-bottom:6px}
+.eft-setup .eline{color:#2a2236;font-size:1.04rem;line-height:1.7;font-style:italic}
+.eft-round{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700;color:#1f8a82;margin:24px 0 4px}
+@media(max-width:560px){.eft-row{flex-direction:column;gap:2px}.eft-row .ename{flex:none}}
+/* ===== AI PROMPT CARDS ===== */
+.promptcard{border:1px solid rgba(138,63,176,.2);border-radius:16px;margin:14px 0;background:rgba(255,255,255,.66);overflow:hidden;max-width:1010px}
+.promptcard .pchead{display:flex;align-items:center;gap:10px;padding:14px 20px;border-bottom:1px solid rgba(138,63,176,.12)}
+.promptcard .pccat{font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#1f8a82}
+.promptcard .pcname{font-family:'Fraunces',serif;font-size:1.15rem;font-weight:600;background:linear-gradient(110deg,#d6357f,#7a3fd0 55%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0}
+.promptcard .pctext{padding:16px 20px;color:#2a2236;font-size:1.02rem;line-height:1.7;font-style:italic}
+.promptcard .pcfoot{padding:0 20px 16px}
+.promptcard .pccopy{font-family:'Outfit',sans-serif;font-size:.78rem;font-weight:600;color:#1a1330;background:var(--grad);border:none;padding:8px 18px;border-radius:999px;cursor:pointer;transition:transform .2s}
+.promptcard .pccopy:hover{transform:translateY(-2px)}
+.promptcard .pccopy.copied{background:#2bb3ab;color:#fff}
+/* ===== SIGNATURE PROGRAM PRICING ===== */
+.priceblock{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin:16px 0 4px;padding:16px 20px;border-radius:14px;background:linear-gradient(120deg,rgba(179,71,154,.1),rgba(122,79,208,.07));border:1px solid rgba(179,71,154,.28)}
+.priceblock .plab{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#9a6b00;width:100%;margin-bottom:2px}
+.priceblock .pamt{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:600;background:linear-gradient(110deg,#d6357f,#7a3fd0 55%,#1f9b94);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:#7a3fd0}
+.priceblock .pnote{font-size:.92rem;color:#5a4a6e}
+</style>
+</head>
+<body>
+<div class="cosmos"></div>
+<div class="stars" id="stars"></div>
+<div class="grid-overlay"></div>
+
+<!-- MOBILE TOP BAR -->
+<div class="mobilebar">
+  <div class="mbrand" id="mbrandHome" style="cursor:pointer"><div class="logo">✦</div><div class="t">Amanda's Blueprint</div></div>
+  <div class="mwho">Amanda, you're a <b>Manifesting Generator 6/2</b>, Emotional Authority, Left Angle Cross of Duality ✦</div>
+  <div class="mtabs" id="mtabs"></div>
+</div>
+
+<div class="shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand" id="brandHome"><div class="logo">✦</div><div class="bt">Amanda's <span>Blueprint</span></div></div>
+    <div class="side-name">Amanda Malskaitis</div>
+    <div class="side-sub">Human Design Business Blueprint</div>
+    <nav><ul class="navlist" id="navlist"></ul></nav>
+    <a class="side-cta" href="https://shamanicreiki.com.au/" target="_blank" rel="noopener">School of Reiki ✦</a>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="idbar">
+      <div class="who">Amanda, you're a <b>Manifesting Generator 6/2</b>, Emotional Authority, Left Angle Cross of Duality ✦</div>
+    </div>
+    <main class="panels" id="panels"></main>
+  </div>
+</div>
+
+<button class="toTop" id="toTop" aria-label="Back to top">↑</button>
+
+<script>
+/* starfield */
+(function(){const c=document.getElementById('stars');const n=window.innerWidth<700?50:120;
+for(let i=0;i<n;i++){const s=document.createElement('div');s.className='star';const z=Math.random()*2.1+.5;
+s.style.width=s.style.height=z+'px';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';
+s.style.setProperty('--d',(Math.random()*4+2.5)+'s');s.style.animationDelay=(Math.random()*5)+'s';
+if(Math.random()>.7)s.style.background=Math.random()>.5?'#ff8fc7':'#5ad7d0';c.appendChild(s);}})();
+
+/* ===== BODYGRAPH GENERATOR ===== */
+function bodygraph(highlight,w,h){
+  const defined=["throat","will","solar","sacral","root"]; /* Amanda's DEFINED centres */
+  const hi=new Set(highlight||[]);
+  w=w||220;h=h||348;
+  const cx=120;
+  const C={
+    head:{type:"tri-up",x:cx,y:26,w:50,h:32},
+    ajna:{type:"tri-dn",x:cx,y:72,w:50,h:32},
+    throat:{type:"rect",x:cx,y:126,w:46,h:38},
+    g:{type:"diam",x:cx,y:196,w:54,h:54},
+    will:{type:"tri-rt",x:172,y:188,w:30,h:34},
+    sacral:{type:"rect",x:cx,y:266,w:46,h:38},
+    spleen:{type:"tri-lf",x:50,y:262,w:34,h:46},
+    solar:{type:"tri-rt2",x:190,y:262,w:34,h:46},
+    root:{type:"rect",x:cx,y:330,w:50,h:38}
+  };
+  const A={head:[cx,42],ajna:[cx,56],throat:[cx,107],g:[cx,170],will:[157,188],
+    sacral:[cx,247],spleen:[67,262],solar:[173,262],root:[cx,311]};
+  function shape(c,k){
+    const isDef=defined.includes(k),isHi=hi.has(k);
+    let fill,stroke,sw;
+    if(isDef){fill=isHi?"url(#bgHot)":"url(#bgGrad)";stroke="none";sw=0;}
+    else{fill="rgba(255,255,255,0.02)";stroke=isHi?"#ff8fc7":"rgba(255,180,225,0.42)";sw=isHi?3:2;}
+    const op=isHi?1:(isDef?0.9:1);
+    const x=c.x,y=c.y,ww=c.w,hh=c.h;let el="";
+    if(c.type==="tri-up")el=`<polygon points="${x},${y-hh/2} ${x+ww/2},${y+hh/2} ${x-ww/2},${y+hh/2}"`;
+    else if(c.type==="tri-dn")el=`<polygon points="${x},${y+hh/2} ${x+ww/2},${y-hh/2} ${x-ww/2},${y-hh/2}"`;
+    else if(c.type==="diam")el=`<polygon points="${x},${y-hh/2} ${x+ww/2},${y} ${x},${y+hh/2} ${x-ww/2},${y}"`;
+    else if(c.type==="tri-rt"||c.type==="tri-rt2")el=`<polygon points="${x-ww/2},${y-hh/2} ${x+ww/2},${y} ${x-ww/2},${y+hh/2}"`;
+    else if(c.type==="tri-lf")el=`<polygon points="${x+ww/2},${y-hh/2} ${x-ww/2},${y} ${x+ww/2},${y+hh/2}"`;
+    else el=`<rect x="${x-ww/2}" y="${y-hh/2}" width="${ww}" height="${hh}" rx="5"`;
+    return `${el} fill="${fill}" stroke="${stroke}" stroke-width="${sw}" opacity="${op}"/>`;
+  }
+  const lines=[["head","ajna"],["ajna","throat"],["throat","g"],["throat","will"],["throat","solar"],
+    ["g","sacral"],["g","spleen"],["will","g"],["sacral","root"],["sacral","spleen"],["sacral","solar"],["spleen","root"],["solar","root"]];
+  let chan="";lines.forEach(p=>{const a=A[p[0]],b=A[p[1]];chan+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgba(255,255,255,0.09)" stroke-width="1.5"/>`;});
+  let shapes="";Object.keys(C).forEach(k=>shapes+=shape(C[k],k));
+  return `<svg width="${w}" height="${h}" viewBox="0 0 240 380" xmlns="http://www.w3.org/2000/svg" aria-label="Body​graph">
+   <defs>
+     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8fc7"/><stop offset="0.5" stop-color="#9b6dff"/><stop offset="1" stop-color="#5ad7d0"/></linearGradient>
+     <linearGradient id="bgHot" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd89b"/><stop offset="0.5" stop-color="#ff8fc7"/><stop offset="1" stop-color="#ff6fb0"/></linearGradient>
+   </defs>${chan}${shapes}</svg>`;
+}
+function bgBlock(highlight,legendHtml){
+  return `<div class="bg-wrap"><div class="bg-svg">${bodygraph(highlight)}</div><div class="bg-legend">${legendHtml}</div></div>`;
+}
+
+const CONTENT={};
+</script>
+<script>
+/* 00 HOME / LANDING */
+CONTENT.home=`
+<div class="home-mark">✦</div>
+<div class="home-welcome">Welcome, Amanda</div>
+<h1>This is your <em>Business Alignment Blueprint</em></h1>
+<div class="home-type">✦ You are a 6/2 Manifesting Generator</div>
+<p class="home-line">This is a map of how you're actually wired, what it means for the soul-led business you're here to build, and why the connection and belonging you already create point at something really specific. 🌙</p>
+<button class="home-start" id="homeStartBtn">Start Here →</button>
+<div class="home-hint">Or jump to any section from the menu. Tap <b>Amanda's Blueprint</b> anytime to come back here.</div>
+`;
+</script>
+<script>
+/* 01 START HERE */
+CONTENT.start=`
+<div class="eyebrow2">Start Here ✦</div>
+<h2 class="title">What Is Human Design <em>(And Why It Changes How You Do Business)</em></h2>
+<p class="intro">This isn't a generic business plan, and it isn't a Human Design report that just hands you back things you already know. It's built for the actual business you described, the Shamanic Reiki, the sound healing, the cacao, the Full Moon circles, and the woman behind it all who wants to get back to what she truly wants to create. 💫</p>
+<div class="banner"><p>"You're not bad at business, Amanda. You've just been running someone else's playbook in a body that was never built for it."</p></div>
+<p class="body">Human Design is a map of how you're wired, calculated from your birth date, time, and place. It's not a personality quiz and it's not a horoscope. It's a precise picture of how your energy actually moves, how you make decisions you can trust, and where you run dry. Think of it less as "what you are" and more as a user manual for being you. 📖</p>
+<p class="body">Here's the thing most business advice gets wrong: it assumes everyone works the same way. Post daily, hustle harder, batch your content, show up consistently. For some designs that's fine. For yours, a lot of it feels like swimming upstream, which is exactly why so much of it has drained you. When the strategy doesn't match the design, it isn't a discipline problem. It's a mismatch.</p>
+<p class="body">And this matters for you specifically. You told me social media is your big struggle, that you've always had someone else handle it, and that you've become such a people pleaser you've gotten side-tracked and lost touch with what <b>you</b> want to create. That's not a flaw in your character. That's a design built for connection and presence being asked to perform like a marketing machine. We're going to fix the actual problem. 🦋</p>
+<p class="body">So this blueprint throws out the generic playbook. Everything in here is pulled from your chart, your intake, your testimonials, and the work you already do. Read it as a map of who you already are, not a list of things you have to become.</p>
+<div class="bizbox">
+  <div class="tag">💼 What This Means For Your Business</div>
+  <p>You're a Manifesting Generator, which means you're built to <b>respond to what genuinely lights you up, and then move on it fast</b>. Not to force, not to push from your head, not to say yes to keep everyone happy. When the yes is real, you're unstoppable. When it isn't, you spin. The whole blueprint is built to get you back to your real yes.</p>
+</div>
+<div class="practice">
+  <div class="tag">✨ In Practice</div>
+  <ul>
+    <li>Run every new idea, offer, and request through your gut before you commit. You're an emotional authority, so give it a beat, even a day, before you answer.</li>
+    <li>Build your week around the work that genuinely excites you, the circles and the deep healing, not around what everyone else needs from you.</li>
+    <li>Come back to this blueprint whenever you feel scattered or pulled off course. It's your anchor back to what's actually yours.</li>
+  </ul>
+</div>
+`;
+
+/* 02 WELCOME */
+CONTENT.welcome=`
+<div class="eyebrow2">Welcome to Your Blueprint ✦</div>
+<h2 class="title">A Letter <em>To You</em></h2>
+<div class="banner"><p>"The thing you said you wanted, to get back to what YOU want to create, isn't a far-off dream. It's the exact thing your design has been begging you to come home to all along."</p></div>
+<p class="body">Amanda, what you carry is not small. You're a Master Shamanic Healer and teacher who trained with Llyn Roberts, sat in ceremony with Mayan elders in Guatemala, and gathered wisdom through India, South America, South Africa, Hawaii, and the Balinese jungle. You run Shamanic Reiki courses, Sound Healing trainings, plant medicine, drum and rattle making, monthly Full Moon circles, and free nature walks for your community. This isn't a beginner hanging a shingle. This is decades of the real thing. 🌍</p>
+<p class="body">And here's what you told me, in your own words. You want to fully focus and find clarity around what you actually want to create. You've been such a people pleaser that you've gotten side-tracked, and you want to go back to what it is <b>you</b> want to create. You said you have a hard time focusing on yourself, that it's been easier to pour into everyone else, and that you can feel it limiting your capacity. So while you named social media as the struggle, the real heart of it is this: you've given so much of yourself to everyone else's needs that you've lost the thread of your own. 🤍</p>
+<p class="body">Your work already lands deeply, and your people say so. Trish B. said it was <b>"on a whole different level"</b> and <b>"the most magical experience in Reiki I have done."</b> Kylie P. called you <b>"just love and light."</b> Another student wrote that <b>"the depth and wisdom shared by Amanda was beyond anything I could have anticipated"</b> and that she <b>"left feeling empowered."</b> Notice they're not praising a technique. They're describing how it felt to be in your presence and your community. That's the real gold, and it's exactly what we're going to build the business around.</p>
+<p class="body">So here's the gap you're standing in. You want clarity, focus, and a business that's truly yours, and what's been in the way is a people-pleasing pattern that keeps pulling you off course. The good news is that the thing you're reaching for, work that's fully soul led instead of scattered and outsourced, is exactly what your Manifesting Generator design wants for you. This whole blueprint is the how. 💫</p>
+<div class="bizbox">
+  <div class="tag">💼 What This Means For Your Business</div>
+  <p>Your vision, focused work that you actually want to create, surrounded by community, is a near-perfect description of a Manifesting Generator running correctly. <b>The gap isn't effort or talent. You have plenty of both. The gap is that your energy has been pointed at everyone else's yes instead of your own.</b> Turn it back toward what lights you up, and the rest follows.</p>
+</div>
+<h3 class="sec">What This Blueprint Does</h3>
+<ul class="spark">
+<li>Shows how your Manifesting Generator energy, Emotional Authority, and 6/2 profile shape how you work, attract, decide, and protect your energy.</li>
+<li>Cracks open your Incarnation Cross, the Cross of Duality, and how it runs straight through the work you already love.</li>
+<li>Explains your four open centres and why you read your clients so accurately, because you've lived what they carry.</li>
+<li>Names exactly who you're built to serve and why your depth and community are what she can't find anywhere else.</li>
+<li>Gives you offer ideas, program structures, a simple funnel, and pricing built for your design, not someone else's hustle.</li>
+<li>Maps a real path to consistent income without the people-pleasing and over-giving that drain you.</li>
+</ul>
+<h3 class="sec">What This Is NOT</h3>
+<p class="body">This isn't generic advice, a fluffy reading, or a magic button. And it's not a done-for-you fix that lets you keep going as you have been. The one thing only you can do is put yourself back at the centre of your own work and show up as the soul-led version of you. What this blueprint does is make sure every drop of your energy goes where your design actually pays you back. 🦋</p>
+<h3 class="sec">Your Anchor Statements</h3>
+<p class="body">Come back to these when the noise gets loud. Each one is written for your design and your situation.</p>
+<div class="practice">
+  <div class="tag">🧭 When the Noise Gets Loud</div>
+  <ul>
+    <li><b>When you catch yourself shaping an offer around what someone else wants.</b> Come back to your niche section and read what YOU said you want. Your work is allowed to be built around your yes, not everyone else's needs.</li>
+    <li><b>When you feel guilty for focusing on yourself.</b> Read your open centres section. Your capacity to help others is limited by how much of yourself you give away. Focusing on you isn't selfish. It's the thing that makes your work possible.</li>
+    <li><b>When social media feels like a wall.</b> Read your magnetic messaging section. You don't need to become someone who posts all day. You need to speak in the moment from a real yes, and let that be the content.</li>
+    <li><b>When you feel scattered and pulled in ten directions.</b> Read your energy type and your open G-Centre. A lot of that scattered feeling is absorbed from everyone around you. It isn't all yours to carry.</li>
+    <li><b>When you feel pressure to decide something fast.</b> Read your authority section. You're an emotional authority. You're allowed to sleep on it. Clarity comes through time, not on the spot.</li>
+    <li><b>When you want to add yet another modality or workshop.</b> Come back here. You don't need more offers. You need to go deeper on the ones that are most yours.</li>
+    <li><b>When you feel drained after a big weekend of teaching.</b> Read your working rhythm section. Your energy is real and powerful, but it has limits, and your open centres need clearing time built in.</li>
+    <li><b>When you question whether you're ready or qualified.</b> Read your profile section. The people around you have seen your gift for years. Your 6/2 design is built to be the example. You're more ready than you feel.</li>
+  </ul>
+</div>
+<div class="feel">Let's begin. ✦</div>
+`;
+</script>
+<script>
+/* 03 YOUR DESIGN */
+CONTENT.design=`
+<div class="eyebrow2">Your Human Design for Business ✦</div>
+<h2 class="title">How You're <em>Wired to Work</em></h2>
+<p class="intro">You're a Manifesting Generator with a 6/2 profile and Emotional Authority. Read this one tab at a time: Energy Type, Strategy, Authority, then Profile. Each part is a piece of how you're built to work, and where you already live it. 🌀</p>
+<div class="tabhint"><span class="ar">👇</span> Select each tab below to read that part</div>
+<!-- SUB-TABS: container MUST use class="subtabs" (NOT "subnav") so buttons sit side by side. data-sub values must be unique within this tab (prefix d-). -->
+<div class="subtabs" data-group="design">
+  <button class="subtab active" data-sub="d-energy">✦ Energy Type</button>
+  <button class="subtab" data-sub="d-strategy">◆ Strategy</button>
+  <button class="subtab" data-sub="d-authority">★ Authority</button>
+  <button class="subtab" data-sub="d-profile">✧ Profile</button>
+</div>
+<div class="subnav-select" data-group="design"><select class="subnav-dd">
+  <option value="d-energy">✦ Energy Type</option>
+  <option value="d-strategy">◆ Strategy</option>
+  <option value="d-authority">★ Authority</option>
+  <option value="d-profile">✧ Profile</option>
+</select></div>
+
+<!-- PATTERN per sub-panel: <h3 class="sec"> + <div class="banner"> pull-quote + 3-4 <p class="body"> + <div class="bizbox"> + practice blocks. -->
+<div class="subpanel active" id="sub-d-energy">
+  <h3 class="sec">Energy Type: Manifesting Generator ⚡</h3>
+  <div class="banner"><p>"You're not scattered, Amanda. You're a multi-hyphenate. Holding many threads at once is literally your design."</p></div>
+  <p class="body">A Manifesting Generator has consistent, sustainable Sacral energy, the energy of response and gut knowing, plus a direct line from that gut to your Throat. Translation: once something genuinely lights you up, you can move on it fast and make it real. Look at everything you do, Shamanic Reiki, sound, cacao, drum making, Full Moon circles, nature walks. That's not you being all over the place. That's a Manifesting Generator doing exactly what she's built to do. 🔥</p>
+  <p class="body">Here's the flip side. When you take something on because someone else wanted it from you, not because your gut lit up, your energy drains fast and the whole thing starts to feel heavy. That's the side-tracked, exhausted feeling you described. It isn't the variety that's draining you. It's the misalignment underneath the variety, the yeses you gave to keep everyone happy.</p>
+  <p class="body">You're also built to move quickly and even skip steps, which is a superpower when there's a real yes underneath, and a fast way to build things you'll resent when there isn't. And when your energy suddenly drops mid-project? That's not laziness. It's information. Sometimes it means you're actually done, sometimes it means you took a wrong turn. The skill is pausing to ask which, instead of pushing through till you're empty.</p>
+  <div class="bizbox"><div class="tag">💼 What This Means For Your Business</div><p>You don't have to amputate half your offerings to be focused. That advice was written for a different design. <b>What you need is for each thing you do to pass a real gut yes before you commit.</b> Aimed at your genuine yes, your range is a gift. Aimed at pleasing everyone, it just burns you out faster.</p></div>
+  <div class="practice stop"><div class="tag">⛔ What You Need to STOP Doing</div><ul>
+    <li><b>Saying yes to keep people happy.</b> Courses, collabs, requests you took on because someone wanted them, when your gut never actually lit up.</li>
+    <li><b>Treating your range as a problem.</b> Your many offerings are an expression of your design, not proof you're unfocused.</li>
+    <li><b>Pushing through energy drops.</b> Forcing past the drop with willpower, when it's actually a signal to pause and check alignment.</li>
+    <li><b>Outsourcing your voice on autopilot.</b> Handing off your visibility because you decided you're bad at it, when really it just wasn't soul led yet.</li>
+    <li><b>Measuring yourself by how useful you are to everyone else.</b> Busy and depleted is not the same as aligned and thriving.</li>
+  </ul></div>
+  <div class="practice start"><div class="tag">✨ What You Need to START Doing</div><ul>
+    <li><b>Gut-check everything first.</b> Run every new offer, collab, and request through your body before you commit, even the ones that look great on paper.</li>
+    <li><b>Build your week around what excites you.</b> Lead with the circles and the deep healing that light you up, and let that energy be visible.</li>
+    <li><b>Treat energy drops as data.</b> Pause and ask: am I done, or off-track? Then adjust instead of forcing.</li>
+    <li><b>Let people hear you live.</b> Your gut-to-Throat wiring means your voice carries your yes directly. Speak in the moment.</li>
+    <li><b>Protect your solitude.</b> You need real alone time to hear your own desires, separate from everyone else's noise.</li>
+  </ul></div>
+</div>
+
+<div class="subpanel" id="sub-d-strategy">
+  <h3 class="sec">Strategy: Respond, Then Initiate 🌀</h3>
+  <div class="banner"><p>"Respond first. Then, once your gut confirms the yes, move fast and tell people as you go. That order is everything."</p></div>
+  <p class="body">Your strategy is to respond to what life puts in front of you, and then, once your gut has confirmed the yes, to initiate and inform. Responding doesn't mean sitting around waiting. It means staying present enough to notice what lights you up, a woman who reaches out feeling a calling, a theme that keeps surfacing in your circles, an idea you can't stop thinking about, and then checking how your body reacts before you leap. The yes shows up as a physical thing: expansion, leaning in, sudden aliveness. 💫</p>
+  <p class="body">Standard business advice says "just initiate, make a plan, push it out." For a Manifesting Generator that's only half right. You ARE built to initiate and move fast, but after the response, not instead of it. When you initiate from a real yes, it feels easy and unstoppable. When you initiate from your head or from someone else's expectation, you hit resistance and start spinning. That spinning is the people-pleasing tangle: building from everyone else's needs instead of your own response.</p>
+  <div class="bizbox"><div class="tag">💼 What This Means For Your Business</div><p>Keep your world full of conversations, circles, and real life, then <b>notice what makes your body come alive and move on that, fast and fully.</b> Not the thing you think you should do. The thing that already has a yes behind it.</p></div>
+  <div class="practice"><div class="tag">🌿 What This Looks Like in Real Life</div><ul>
+    <li>A woman reaches out drawn to your work. Notice the gut response before your mind starts rearranging your calendar to fit her in. A full-body yes and a dutiful yes feel completely different.</li>
+    <li>An idea for a new circle or offer lights you up so much you can't stop thinking about it. That's a response worth moving on, build it while the energy is hot.</li>
+    <li>Someone asks you to take something on and your energy goes flat or contracts. That contraction is your answer, even if saying no disappoints them.</li>
+  </ul></div>
+</div>
+
+<div class="subpanel" id="sub-d-authority">
+  <h3 class="sec">Authority: Emotional ★</h3>
+  <div class="banner"><p>"You never have to decide right now. Clarity comes through time, not on the spot. That's not indecision, it's your design."</p></div>
+  <p class="body">Your authority is Emotional, which means your clarity doesn't arrive in the moment, it arrives through time. When something lands in front of you, a new client, a price, a collaboration, your job isn't to decide on the spot. It's to ride the emotional wave: feel it on a high day, a low day, and a neutral day. If it still feels right from all three, that's your yes. 🌊</p>
+  <p class="body">A yes that survives the whole wave feels settled and warm. A no keeps feeling off even when everything looks fine on paper. The trick is simply not deciding from a single emotional moment, especially not the excited high or the drained low.</p>
+  <p class="body">And here's where it bites you specifically, Amanda. The people-pleaser in you wants to give a quick yes to make someone happy. They ask, the discomfort of leaving them waiting kicks in, and you commit before you've checked in with yourself. That fast yes is the override that's cost you the most. Almost every time you've felt side-tracked, I'd bet there was a rushed yes behind it. ⏳</p>
+  <div class="bizbox"><div class="tag">💼 What This Means For Your Business</div><p>Here's your permission slip in writing: <b>you are allowed to say "let me feel into that and come back to you."</b> Anyone pressuring you to commit on the spot is asking you to override your authority. Sleeping on it is how you make decisions you don't resent later.</p></div>
+  <div class="practice"><div class="tag">🎯 How to Use This in Business</div><ul>
+    <li>Before taking on a new client or collab, give yourself at least a day. Notice how it feels across more than one mood before you confirm.</li>
+    <li>Build one holding phrase you can use guilt-free: "Let me feel into that and get back to you." Use it every time someone wants a fast answer.</li>
+    <li>When a price or boundary feels uncomfortable, check where you are in your wave. Discomfort on a low week is not the same as the decision being wrong.</li>
+    <li>When you're in an excited high, capture the idea but don't commit to everything. The real ones will still be alive when the wave settles.</li>
+  </ul></div>
+</div>
+
+<div class="subpanel" id="sub-d-profile">
+  <h3 class="sec">Profile: 6/2, the Role Model and the Hermit ✧</h3>
+  <div class="banner"><p>"You had to live it to know it. Now you're stepping into being the living example, which is exactly what you're built for."</p></div>
+  <p class="body">Your profile is two numbers. The 6 is your conscious line, what you can feel in yourself. The 2 is your unconscious line, what others see in you before you do. Together your 6/2 shapes how you learn, build authority, and find fulfilment. 🌙</p>
+  <h4 class="sub">Line 6, the Role Model (Conscious)</h4>
+  <p class="body">The Line 6 lives in three phases. Roughly your first 30 years are trial and error, living through direct experience. Then around 30 to 50 comes the rooftop, where you step back, observe, heal, and integrate. From around 50 on, you come down off the rooftop and step fully into being the role model, the one who lived it and now embodies it for others. Look at your life through that lens: the travel, the ceremonies in Guatemala, decades of gathering wisdom by living it. That was your design. And now you're stepping into exactly what the 6 is built for, being the genuine example. As the Carl Jung line on your own site says, you can only take people to the places you've been. 👑</p>
+  <p class="body">The shadow of the 6 is a quiet disappointment and a habit of detaching, watching life from the rooftop rather than fully diving in. For you that shows up as holding yourself slightly apart from your own business, and as finding it much easier to focus on everyone else's needs than to come down and claim what YOU want. Claiming your own desire means being fully seen wanting something, and that's the vulnerable edge you're standing on right now.</p>
+  <details class="exp"><summary>In Business This Looks Like <span class="pl">+</span></summary>
+  <div class="inner"><ul>
+    <li>Feeling like you've lived a hundred lifetimes of experience but still holding back from fully claiming the authority it gave you.</li>
+    <li>Watching your own business from a slight distance instead of diving in with your whole self.</li>
+    <li>Finding it easier to pour into students and clients than to focus on what you personally want to build.</li>
+    <li>A deep desire to be the real thing, and a matching refusal to settle for anything that feels performative.</li>
+  </ul>
+  <h5>How to Work With This</h5><ul>
+    <li>Recognize that your lived experience IS your authority. You've done the living. Now claim it out loud.</li>
+    <li>Notice when you're observing your own life from the rooftop, and gently invite yourself down into it.</li>
+    <li>Let yourself want what you want, visibly. The role model isn't distant and perfect, she's real.</li>
+    <li>Trust that being the example is your marketing. Live your work openly and let people be drawn to it.</li>
+  </ul></div></details>
+  <h4 class="sub">Line 2, the Hermit (Unconscious)</h4>
+  <p class="body">The Line 2 is the natural. You have gifts that come so effortlessly you don't even register them as gifts, things that feel obvious to you are genuinely rare in others. This is why you can feel unsure about your business while everyone around you sees clearly how gifted you are. The 2 also needs solitude to recharge, deep alone time in the cave, which your chart literally names as your environment. 🦋</p>
+  <p class="body">The shadow of the 2 is being called out before you feel ready, and then answering every single call until there's nothing left for you. People feel your gift and come knocking for your time, healing, and energy, and because you care, you keep saying yes. The 2 has to learn it's allowed to not answer every call, and that protecting solitude isn't selfish, it's survival.</p>
+  <details class="exp"><summary>In Business This Looks Like <span class="pl">+</span></summary>
+  <div class="inner"><ul>
+    <li>Being naturally gifted at holding space and reading energy, to the point where you underestimate how rare that is.</li>
+    <li>Feeling drained when too many people need too much of you, and recharged by real time alone.</li>
+    <li>Being called into more work and giving than your energy can sustain, because people can feel your gift.</li>
+    <li>Struggling to protect your own time because saying no to someone who needs you feels almost impossible.</li>
+  </ul>
+  <h5>How to Work With This</h5><ul>
+    <li>Protect your solitude like it's sacred, because for your design it is. Block alone time before you fill the week with others' needs.</li>
+    <li>Trust that when the right person calls you out, they're seeing something real. You don't have to feel fully ready.</li>
+    <li>Let yourself not answer every request. Being selective with your energy is stewardship, not coldness.</li>
+    <li>Build offers that don't require you to be endlessly available. Your 2 needs rhythm and retreat, not one long open door.</li>
+  </ul></div></details>
+  <div class="bizbox"><div class="tag">🤝 How the 6 and the 2 Team Up</div><p>Your 6 gives you the lived authority, the depth that only comes from walking the path yourself. Your 2 gives you the natural gift and the need for solitude that keeps it alive. <b>Together they make you a teacher who is genuinely the real thing, built to be an example rather than a salesperson.</b> This is a profile for depth, not hustle. Live your work fully, protect your energy fiercely, and let the right people find you.</p></div>
+</div>
+`;
+</script>
+<script>
+/* 04 INCARNATION CROSS / SOUL PURPOSE */
+CONTENT.cross=`
+<div class="eyebrow2">Your Soul Purpose ✦</div>
+<h2 class="title">Your Incarnation <em>Cross</em> 👑</h2>
+<p class="intro">Your Incarnation Cross is your soul-level assignment, the overarching purpose you came here to live. Yours is the Left Angle Cross of Duality (20/34 | 37/40), and it's already showing up in the work you feel most called to do.</p>
+<div class="banner"><p>"You said you love helping people connect with spirit and themselves. That's not a preference, Amanda. That's your cross naming itself through you."</p></div>
+<p class="body">The Cross of Duality is a cross of relationship and connection, the dance between self and other. People with this cross are here to bring others into deeper communion, with spirit, with themselves, with each other, through genuine presence. And here's the part that matters most for you right now: duality means you live on an edge. When it's healthy, you're profoundly present with people while staying rooted in yourself. When it tips, you lose yourself in others, you over-give, you people-please. The very thing you came here to master is the exact thing throwing you off balance. This isn't a flaw to fix. It's your life's curriculum, and you're right at the part where you learn to stay rooted in yourself while you serve. 🤍</p>
+<div class="tabhint"><span class="ar">👇</span> Select each tab below. Start with The Four Gates, then Money &amp; Purpose</div>
+<!-- SUB-TABS: class="subtabs", data-sub prefixed c- so they don't collide with the design tab. -->
+<div class="subtabs" data-group="cross">
+  <button class="subtab active" data-sub="c-gates">✦ The Four Gates</button>
+  <button class="subtab" data-sub="c-money">💰 Money &amp; Purpose</button>
+</div>
+<div class="subnav-select" data-group="cross"><select class="subnav-dd">
+  <option value="c-gates">✦ The Four Gates</option>
+  <option value="c-money">💰 Money &amp; Purpose</option>
+</select></div>
+<div class="subpanel active" id="sub-c-gates">
+  <h3 class="sec">Your Soul's Business Contract</h3>
+  <details class="exp" open><summary>Gate 20, The Now <span class="meta">Conscious Sun · your dominant gift</span><span class="pl">+</span></summary>
+  <div class="inner"><p>This is your dominant energy, named right on your chart. Gate 20 is the gate of pure presence, of being fully here, now, awake in real time. People with strong Gate 20 are so completely in the moment that others feel it the second they walk into the room. When you hold a circle, pour cacao, or move energy, this is what makes the space feel sacred. You're not performing presence, you ARE present, and it pulls everyone with you. 🌟</p><p>Gate 20 connects straight to your Throat through the 20-34 channel, so <b>your presence wants to be expressed and acted on live, not from a script you planned three weeks ago.</b> Your most powerful marketing is simply you, fully present, letting people feel it, in person, on a live, in a voice note. The now is where your magic lives.</p></div></details>
+  <details class="exp"><summary>Gate 34, Power <span class="meta">Conscious Earth · pure life force</span><span class="pl">+</span></summary>
+  <div class="inner"><p>Gate 34 is the gate of pure power and independent energy, the only gate that connects to three centres. It carries a huge capacity to do, to act, to follow your own path without waiting for permission. This is part of why you can hold so many offerings at once, you have real power and independence built in. 🔥</p><p>But Gate 34 is healthiest when it's responding, not just busy for the sake of busy. The shadow is pouring all that power into other people's agendas until you're exhausted and disconnected from your own direction. Sound familiar? <b>Your power isn't the problem. Where you've been aiming it is.</b> Aimed at your own genuine yes, your Gate 34 is unstoppable.</p></div></details>
+  <details class="exp"><summary>Gate 37, Friendship <span class="meta">Unconscious Sun · community and belonging</span><span class="pl">+</span></summary>
+  <div class="inner"><p>Gate 37 is the gate of community, friendship, and belonging, the warm peacemaker who holds the group together and creates a sense of "we." This is why your Full Moon circles and gatherings aren't side offerings, they're central to who you are. People don't just learn from you, they feel held by you, part of something. This is one of your most powerful and most underused business assets. 🤝</p><p>The shadow is over-giving in relationships and staying in agreements long past the point they serve you, because keeping the bond feels more important than your own needs. That's the people-pleasing again, right here in your chart. <b>The healthy expression is to belong deeply AND stay true to yourself within the belonging.</b></p></div></details>
+  <details class="exp"><summary>Gate 40, Aloneness <span class="meta">Unconscious Earth · provide, then withdraw</span><span class="pl">+</span></summary>
+  <div class="inner"><p>Gate 40 is the gate of aloneness, of providing for the community and then withdrawing to recover. It carries a specific rhythm: work, then rest. Give to the people, then return to yourself. This gate is the answer to so much of what you've struggled with, because it's literally designed to alternate giving with retreat. 🌙</p><p>The shadow is giving and giving while never letting yourself rest, or quietly resenting that no one provides for you in return. <b>The exhaustion you feel isn't because you're doing too much. It's because you've been doing the giving half of Gate 40 without ever doing the withdrawing half.</b> Give from your yes, then withdraw and let yourself be replenished, without guilt.</p></div></details>
+</div>
+<div class="subpanel" id="sub-c-money">
+  <div class="bizbox"><div class="tag">💰 What This Means for Your Money</div>
+    <p>Your cross tells a clear story: you're not built to make money through cold, transactional marketing. <b>You're built to create it through genuine presence (Gate 20), real community and belonging (Gate 37), and the power to provide (Gate 34).</b> People pay you, and refer others, because of how they feel in your presence and in the community you create.</p>
+    <p>So the path to consistent income for you runs through depth and community, not volume and hustle. Your circles, trainings, and gatherings aren't separate from your income, they're the engine of it. One woman who feels truly held in your circle comes to three more things and brings five friends. <b>And the wealth leak is the over-giving:</b> the Gate 37 and 40 shadow of providing endlessly, pricing low to keep the bond, and never letting yourself receive. Close that hole, and both your energy and your money fill back up. 💸</p>
+  </div>
+  <h3 class="sec">Your Business as Sacred Connection 🌙</h3>
+  <p class="body">Your business isn't a generic wellness business. It's a place people come to feel connected again, to spirit, to themselves, to a community that gets them, after a lifetime of feeling unsupported by the world. You said it yourself: you love working with people who lack support from this world and want to feel supported by spirit. That's your cross naming your exact niche. You're the bridge, the one who helps a lonely, spiritually-hungry person feel held, often for the first time.</p>
+  <div class="practice"><div class="tag">✨ Wealth Activation</div><ul>
+    <li><b>Put community and presence at the centre.</b> Your circles and gatherings are your core wealth engine, not the extras. Treat them that way.</li>
+    <li><b>Price for depth and belonging.</b> People aren't buying a session, they're buying connection to spirit, self, and community. That's worth far more than an hour.</li>
+    <li><b>Let people feel your Gate 20 presence before they buy.</b> A live, a circle, a voice note. Your magic is felt in real time, so let real time be your marketing.</li>
+    <li><b>Honour the Gate 40 rhythm.</b> Provide, then withdraw and replenish. Protect your recovery fiercely and stop measuring your worth by how much you give away.</li>
+    <li><b>Tell your story.</b> Your years of travel, ceremony, and lineage are your Line 6 authority and your cross in action. That story is a powerful client magnet.</li>
+  </ul></div>
+  <div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"I am here to connect people to spirit, to themselves, and to each other. That gift is rare and real. I give from my yes, I receive fully, and I let myself rest. The depth I create is my wealth, and I am allowed to be paid for it."</div></div>
+</div>
+`;
+</script>
+<script>
+/* 05 OPEN CENTRES */
+CONTENT.open=`
+<div class="eyebrow2">Your Open Centres ✦</div>
+<h2 class="title">Your Client-Reading <em>Superpower</em> 📡</h2>
+<p class="intro">Open centres aren't weaknesses, they're empathic portals. They absorb and amplify the energy around you, which is where you feel the world most intensely, and exactly where you serve people most powerfully. You have four open: your G-Centre, your Head, your Ajna, and your Spleen.</p>
+<p class="body">Each open centre is a place you've felt the world so intensely that you understand your clients from the inside, not from a textbook. There's also a caution: with this much openness, you absorb a LOT, so clearing matters (more on that in your Working Rhythm). Tap each one to open it. 🦋</p>
+<details class="exp" open><summary>🧭 Open G-Centre, the one who lost herself in everyone else <span class="pl">+</span></summary>
+<div class="inner">
+  <div class="feel">"You know what it feels like to lose yourself in everyone else. To shape who you are around what other people need, until you can barely find the thread of what YOU actually want."</div>
+  <p>The G-Centre governs identity, love, and direction. When it's open like yours, your sense of self is fluid and permeable, you absorb the identity and direction of whoever you're with. In some rooms you feel clear and yourself, in others scattered or shaped into whatever's needed. <b>This is the centre at the very heart of your struggle.</b> With an open G, you naturally absorb other people's direction, so after years of hundreds of students and clients needing things from you, it's no wonder you've lost touch with what you want to create. Your design absorbs others' direction so easily that yours got buried.</p>
+  <p>Here's the reframe: your open G isn't broken, it needs the right conditions. It finds clarity not by forcing an answer but by being in the right places with the right people, and in solitude (the cave). And this is exactly why you're so extraordinary at holding space for women who've lost themselves, you don't just understand it, you live it. 💫</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>Not knowing who she is anymore outside the roles she plays for everyone else.</li>
+  <li>Feeling like she lost herself somewhere along the way and can't find her way back.</li>
+  <li>Shaping herself around whoever she's with, until she's not sure what's actually hers.</li>
+  <li>A deep ache for purpose and direction she can feel but can't name.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"You haven't lost yourself forever. She's still here, underneath everything you've been carrying for everyone else."</li>
+  <li>"Some people find themselves through more doing. You'll find yourself through more stillness, in the right space, with the right support."</li>
+  <li>"The longing you feel for something deeper isn't a problem. It's a calling. And you don't have to answer it alone."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>Your Reiki and sound work give her a space where nothing is required of her, where she can finally just receive. Your shamanic work reaches the self underneath the performance, helping her remember who she is. And your community gives her a place to belong while she does it, because an open G finds clarity in the right company. You don't just heal her, you give her somewhere to come home to.</p>
+  <h5>Content Topics</h5>
+  <p>Why you feel like a different person depending on who you're around · Losing yourself in people-pleasing and the way back · Why solitude matters more than forcing answers · How shamanic and sound work reach the self under the roles · Why community is part of remembering who you are · What it means to come home to yourself</p>
+</div></details>
+<details class="exp"><summary>💭 Open Head Centre, the one carrying everyone's questions <span class="pl">+</span></summary>
+<div class="inner">
+  <div class="feel">"You know what it feels like to carry a thousand questions that aren't even yours. To lie awake mentally chewing on things you can't resolve, feeling pressure to figure out answers for everyone but yourself."</div>
+  <p>The Head Centre is where questions and mental pressure originate. Open like yours, you take in everyone else's questions and pressure, trying to answer things that were never yours to solve. The wisdom here: <b>you don't have to answer every question that lands in your mind. Most aren't yours, and most don't need answering.</b> The pressure to figure it all out is absorbed, not real.</p>
+  <p>This openness is also a gift. You sit comfortably with mystery and the unanswered, which is exactly what people on a spiritual seeking journey need. You don't rush them to tidy answers, you help them sit in the sacred questions until clarity arises. 🌙</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>A mind that won't switch off, full of questions and pressure that never resolve.</li>
+  <li>Feeling responsible for figuring out and fixing things for everyone around her.</li>
+  <li>Spiritual questions and a longing for meaning her everyday life has no room for.</li>
+  <li>Lying awake chewing on worries, many of which aren't even hers.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"If your mind never switches off and you're exhausted from trying to figure everything out, the answer isn't more thinking. It's a different kind of space."</li>
+  <li>"You're allowed to not have it all figured out. Some questions aren't meant to be solved in your head."</li>
+  <li>"The spiritual questions you carry aren't a burden. They're a doorway. Let's walk through it together."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>Your sound healing bypasses the thinking mind entirely, giving her overloaded head the genuine silence it craves. Your ceremonial work teaches her that some questions are meant to be lived and handed to spirit, not ground on alone. And by modelling that you don't answer every question that enters your mind, you give her permission to put some of hers down.</p>
+  <h5>Content Topics</h5>
+  <p>Why your mind won't switch off and what quiets it · How sound healing reaches the overthinking mind · The difference between your questions and absorbed mental noise · Why you don't have to figure everything out · Bringing your questions to ceremony instead of grinding alone · What mental silence actually feels like</p>
+</div></details>
+<details class="exp"><summary>🌀 Open Ajna Centre, the one who doubts her own mind <span class="pl">+</span></summary>
+<div class="inner">
+  <div class="feel">"You know what it feels like to doubt your own mind. To wonder if you're certain enough, while quietly taking on everyone else's opinions as if they matter more than yours."</div>
+  <p>The Ajna processes information and forms certainty. Open like yours, your mind is beautifully flexible and open to many perspectives, and you absorb the certainty and opinions of those around you. The gift is genuine open-mindedness. The trap is taking on others' beliefs as your own and pressuring yourself to seem more certain than you naturally are. Paired with your open Head and open G, you absorb everyone's questions, certainty, and sense of who you should be, no wonder you've felt side-tracked. ✨</p>
+  <p>The wisdom: <b>you don't have to be fixed or certain to be wise.</b> Your flexibility is a strength in a teacher. Just learn to catch when sudden certainty appears right after talking to someone forceful, that certainty might not be yours.</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>Doubting her own mind and looking to everyone else to tell her what's true.</li>
+  <li>Taking on other people's opinions until she's not sure what she actually thinks.</li>
+  <li>Feeling pressure to be more certain and decisive than she naturally is.</li>
+  <li>A loss of trust in her own inner knowing after years of deferring to others.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"You don't need more certainty. You need to trust the knowing that's already in you, underneath everyone else's opinions."</li>
+  <li>"If you've stopped trusting your own mind, it might be because you've been taking in everyone else's for too long."</li>
+  <li>"Your open, flexible way of seeing the world isn't indecision. It's wisdom."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>Your shamanic and energy work take her below the mental noise to a knowing she can feel rather than think her way to. You model being wise without being rigid, certain in your presence without being dogmatic. And because you know this pattern from the inside, you meet her in the not-knowing with patience instead of rushing her to decide.</p>
+  <h5>Content Topics</h5>
+  <p>Why you stopped trusting your own mind and how to find your way back · Absorbed opinions vs your genuine knowing · Why open-mindedness is wisdom, not indecision · Feeling what's true in your body instead of overthinking · Reconnecting to inner knowing through ceremony</p>
+</div></details>
+<details class="exp"><summary>🕊️ Open Spleen Centre, the one who holds on out of fear <span class="pl">+</span></summary>
+<div class="inner">
+  <div class="feel">"You know what it feels like to ignore the quiet voice that said this isn't good for me. To hold on too long out of fear of letting go, carrying a low hum of worry that something isn't quite safe."</div>
+  <p>The Spleen governs intuition, instinct, and the sense of what's safe. Open like yours, you're deeply intuitive and sensitive, you pick up on everyone's wellbeing, but you also absorb their fears and can struggle to let go of what isn't good for you. <b>An open Spleen literally fears letting go,</b> which is a big reason it's been so hard to release the people-pleasing and the commitments that drain you. Part of you whispers it's safer to hold on. 🤍</p>
+  <p>The wisdom: most of the fear you feel isn't yours, it's picked up. Learning to tell your own quiet intuition from everyone else's loud, absorbed fear can genuinely free you. And it makes you exquisitely able to guide others through release, because you know the fear from the inside.</p>
+  <h5>Your Soulmate Client Struggles With</h5><ul>
+  <li>Holding on to relationships, habits, or situations long past the point they serve her, out of fear.</li>
+  <li>A constant low hum of anxiety about health, safety, and whether everything is okay.</li>
+  <li>Absorbing other people's fears and not being able to tell which feelings are actually hers.</li>
+  <li>Feeling unsafe letting go, even when she knows she needs to.</li>
+  </ul>
+  <h5>Use This in Your Messaging</h5><ul>
+  <li>"If you keep holding on to what's draining you because letting go feels too scary, you're not weak. Your body is just trying to keep you safe."</li>
+  <li>"A lot of the fear you carry isn't even yours. You picked it up. And what you picked up, you can put down."</li>
+  <li>"Your sensitivity isn't too much. It's a gift that's been overwhelmed."</li>
+  </ul>
+  <h5>How You Help Her Move Through This</h5>
+  <p>Your Reiki gives her absorbed fear and held-on heaviness somewhere to go, so she leaves lighter than she's felt in years. Your shamanic release work, calling back what was lost, clearing what's clung to out of fear, is exactly the medicine she needs, held safely so letting go feels like freedom instead of falling. And because you live this, you never rush her, you help her feel safe enough to open her hands on her own.</p>
+  <h5>Content Topics</h5>
+  <p>Why letting go feels so unsafe and how to release gently · Telling your own intuition from absorbed fear · Why sensitive people carry so much that isn't theirs · What energy work does for a nervous system that's been bracing · The shamanic art of releasing what no longer serves you</p>
+</div></details>
+`;
+
+/* 06 DEFINED CENTRES */
+CONTENT.defined=`
+<div class="eyebrow2">Your Defined Centres ✦</div>
+<h2 class="title">Where You <em>Lead From</em> 🌟</h2>
+<p class="intro">Defined centres are steady, reliable, fixed energy, your home turf and natural authority. They don't shift based on who you're with. Yours are your Throat, Will, Solar Plexus, Sacral, and Root, a powerful, grounded set.</p>
+<p class="body">The combination of your sensitivity (four open centres) and this solid core (five defined) is exactly what makes you a great guide. While your open centres absorb the world, these are where you hold steady and lead. Clients come to you for these. Tap each to open it. ✨</p>
+<details class="exp" open><summary>🗣️ Defined Throat, your charismatic voice <span class="pl">+</span></summary>
+<div class="inner">
+  <p>The Throat is where energy gets expressed and made real. Defined like yours, you have consistent, reliable access to your voice, you don't have to wait for the right conditions to speak or create. This is huge for someone who told me she's bad at social media, because your design actually has a strong, reliable voice. The issue was never capability, it was that the expression wasn't soul led, so it felt forced.</p>
+  <p>Your Throat connects to your Sacral through the 20-34 channel of Charisma, one of the most powerful in the system. When you speak from a genuine gut yes, in the present moment, you're magnetic, your whole life force is behind your words. That's why you're so compelling in person and in circle. The catch: this works live and in response, not in scripted, polished content, which is exactly why social media has felt impossible. 🔥</p>
+  <h5>Practical Bit</h5><p>Stop planning content like a marketer and start capturing it like a channel. Keep your voice memo and camera handy. When something lights you up after a circle or a client's question sparks you, record it right then. That raw, present clip beats a hundred polished posts that drained you to make.</p>
+</div></details>
+<details class="exp"><summary>💛 Defined Will, your reliable worth <span class="pl">+</span></summary>
+<div class="inner">
+  <p>The Will Centre governs willpower, self-worth, and the capacity to make and keep commitments. Defined like yours, you have reliable willpower and a consistent, intrinsic sense of your own value. You can set your will toward something and see it through. It's part of why you've built so much.</p>
+  <p>Here's the key, tied to your Gate 40: a defined Will needs to use its willpower on its own behalf, not just everyone else's. The shadow is pointing all that provision outward while never turning it toward your own needs. And because your worth is intrinsic, when you undercharge it's not your Will talking, it's the people-pleasing overriding what your Will already knows: you and your work are valuable, full stop. 💛</p>
+  <h5>Practical Bit</h5><p>Aim your willpower at protecting your own boundaries and rest, not just at more giving. A defined Will can absolutely commit to "I'm taking this day for myself" and keep it with the same reliability you bring to promises to others. And set your prices from your worth, your Will is ready to back you.</p>
+</div></details>
+<details class="exp"><summary>🌊 Defined Solar Plexus, your emotional depth <span class="pl">+</span></summary>
+<div class="inner">
+  <p>The Solar Plexus is your emotional centre, and because it's defined, it's also your Authority. You have a deep, powerful, consistent emotional life. Your feelings are genuinely yours, they move in waves, and they carry real information when you learn to read them. That depth is core to your gift as a healer.</p>
+  <p>In your circles and sessions, this means you bring steady emotional presence, you can hold someone in deep grief, fear, or release without being destabilised, because your emotional centre is your own steady ground. That's exactly why people feel so held with you. Trish, Kylie, and your other students felt that depth, that's your defined Solar Plexus creating a container deep enough for real emotion. 🌙</p>
+  <h5>Practical Bit</h5><p>Honour your own waves in how you run your business. On a low part of the wave, don't make big decisions or judge your whole business by how you feel that day. On a high, capture the inspiration but let it settle before you act. Your emotions aren't an inconvenience, they're your authority.</p>
+</div></details>
+<details class="exp"><summary>🔥 Defined Sacral, your sustainable engine <span class="pl">+</span></summary>
+<div class="inner">
+  <p>The Sacral is your engine, the source of your life-force energy. As a Manifesting Generator with a defined Sacral, you have more sustainable energy than most people around you, genuinely enough for a full, rich practice. Pointed at work that earns a real gut yes, it's a deep, renewable well. Pointed at the wrong work, even a little drains you. The exhaustion you feel isn't a weak engine, it's the wrong fuel plus skipped rest.</p>
+  <p>Your Sacral is also your most reliable business compass, and this is the single best tool for getting un-side-tracked. The gut response to any decision is your data, not the logical case, not what someone else wants, not what keeps the peace. A yes feels like expansion and warmth. A no feels flat or contracted. That signal is more accurate than any amount of overthinking. ⚡</p>
+  <h5>Practical Bit</h5><p>Before you answer anything, pause, imagine doing the thing, and feel your body's response. Make this your default. Every time you honor a real yes and decline a no, even when it's uncomfortable, you step back toward the work you actually want to create.</p>
+</div></details>
+<details class="exp"><summary>🌿 Defined Root, your steady drive <span class="pl">+</span></summary>
+<div class="inner">
+  <p>The Root is the centre of pressure, drive, and momentum. Defined like yours, you generate your own healthy drive and aren't thrown around by everyone else's urgency the way an open Root would be. You have a steady, reliable engine of get-up-and-go, part of how you've sustained so many offerings over the years.</p>
+  <p>The nuance for you: because your Root is steady, the frantic, overwhelmed feeling you sometimes get is more likely coming from your open Head and Ajna absorbing everyone's mental pressure, or from an over-packed schedule, than from your Root itself. So when you feel frantic, it's usually a sign you've taken on too much that isn't yours, not that you need to push harder. 🌱</p>
+  <h5>Practical Bit</h5><p>Trust your own pace. Your Root knows how to build steady momentum without burning out, when you let it focus. Aim your reliable drive at fewer, truer things and let it carry them at a sustainable pace, rather than scattering it across everything everyone wants from you.</p>
+</div></details>
+<div class="bizbox">
+  <div class="tag">💼 What This Means for How You Work</div>
+  <p>Look at what you're working with: a charismatic voice fused to your life force, reliable willpower and intrinsic worth, a deep emotional well, sustainable energy, and steady drive. <b>The work right now isn't to become more capable, you already are. It's to point all this natural authority at what YOU want to create, instead of spending it on everyone else's needs.</b> Trust it, build from it, and charge for it.</p>
+</div>
+`;
+</script>
+<script>
+/* 07 SOULMATE CLIENT */
+CONTENT.client=`
+<div class="eyebrow2">Your Soulmate Client ✦</div>
+<h2 class="title">Who You're <em>Here to Serve</em></h2>
+<p class="intro">A focused snapshot of who you're built to serve (the full deep-dive becomes your separate Soulmate Client document). Drawn from what you said you love, your testimonials, and your design, she's specific, and she's been looking for you. 🤍</p>
+<div class="banner"><p>"I feel a calling to something deeper, and nobody in my life understands this part of me. I just want to feel connected, and not so alone in it."</p></div>
+<h3 class="sec">She Is</h3>
+<ul class="spark">
+<li>A woman feeling a deep spiritual calling or awakening she can't fully explain and doesn't know what to do with.</li>
+<li>Someone who feels unsupported by the world around her, like the people in her everyday life don't get this part of her.</li>
+<li>A natural giver, often a people-pleaser herself, who has poured into everyone else and lost touch with who she is.</li>
+<li>Highly sensitive, intuitive, and empathic, often overwhelmed by absorbing everyone else's energy.</li>
+<li>Longing to feel genuinely connected to spirit, to herself, and to a community of like-hearted people.</li>
+<li>Drawn to the sacred, to ceremony, to nature, and the old ways, even if she's only beginning to explore them.</li>
+<li>Quietly aware there's more to her, a gift or a purpose, that she hasn't been able to claim yet.</li>
+</ul>
+<h3 class="sec">What She's Experiencing Right Now</h3>
+<ul class="spark">
+<li>A persistent feeling of being alone in her spiritual longing, with no one around her who truly gets it.</li>
+<li>A sense of having lost herself in caregiving, roles, and meeting everyone else's needs.</li>
+<li>A low hum of overwhelm from absorbing everyone's energy without knowing how to protect her own.</li>
+<li>A deep tiredness that rest alone doesn't fix, the tiredness of being disconnected from spirit and self.</li>
+<li>A pull toward something sacred and a fear that she's not qualified, ready, or allowed to follow it.</li>
+</ul>
+<h3 class="sec">What She Actually Wants</h3>
+<ul class="spark">
+<li>To feel genuinely connected to spirit, supported and held by something greater than a world that's let her down.</li>
+<li>To come home to herself, to remember who she is underneath everything she's carried for others.</li>
+<li>To belong to a community of people who understand her calling and walk alongside her.</li>
+<li>To learn to work with her sensitivity and intuition as gifts instead of being overwhelmed by them.</li>
+<li>To be guided by someone who is the real thing, who has walked the path and can take her where she longs to go.</li>
+</ul>
+<div class="bizbox">
+  <div class="tag">💎 Why She Can't Find This Anywhere Else</div>
+  <p>Most spiritual teachers offer either a technique or a vibe. You offer presence, lineage, AND belonging all at once. You're a Master who came to this through decades of direct experience and ceremony, that lived authority is something she can feel immediately, and it's exactly what she's craving after a string of weekend-trained teachers.</p>
+  <p><b>But the real thing that sets you apart is that you don't just heal or teach her, you give her a place to belong.</b> For a woman whose deepest pain is feeling alone in her calling, a master guide held inside a real community is something she simply cannot find in a one-off session or an online course.</p>
+</div>
+<h3 class="sec">The Change You Provide</h3>
+<div class="ba">
+  <div class="h b">Before</div><div class="h a">After</div>
+  <div class="c left">Feeling alone and unsupported in a calling no one around her understands</div><div class="c">Held and supported by spirit, a master guide, and a community that finally gets her</div>
+  <div class="c left">Lost in caregiving and people-pleasing, disconnected from who she is</div><div class="c">Reconnected to herself, remembering her own desires, gifts, and direction</div>
+  <div class="c left">Overwhelmed by her sensitivity, absorbing everyone's energy with no protection</div><div class="c">Working with her sensitivity as a gift, with tools to clear and protect her energy</div>
+  <div class="c left">A vague, frustrated longing for spirit she doesn't know how to deepen</div><div class="c">A real, felt connection to spirit she can access and trust through practice and ceremony</div>
+  <div class="c left">Feeling unqualified, unready, and afraid to follow what's calling her</div><div class="c">Empowered and initiated into her own path, guided by someone who's walked it</div>
+</div>
+<h3 class="sec">Language She Uses</h3>
+<div class="practice">
+  <div class="tag">💬 Her Exact Words</div>
+  <ul>
+    <li>"I feel like there's something more, but I don't know how to access it."</li>
+    <li>"Nobody in my life understands this part of me."</li>
+    <li>"I've given so much to everyone else that I've lost myself."</li>
+    <li>"I just want to feel connected to something bigger than me."</li>
+    <li>"I'm being called to something but I'm scared I'm not ready."</li>
+    <li>"I'm so tired of feeling alone in this."</li>
+  </ul>
+</div>
+`;
+
+/* 08 WEALTH CODES (kept as-is) */
+CONTENT.wealth=`
+<div class="eyebrow2">Your Wealth Codes ✦</div>
+<h2 class="title">How Your Design <em>Makes Money</em> 💰</h2>
+<p class="intro">Your money isn't built on volume, posting daily, or a packed calendar. It's built on presence, community, the felt experience of connection, and the rare lived authority you carry. These four wealth codes are the pathways between who you are and consistent income. Tap each to open it.</p>
+<details class="exp" open><summary>🌟 Wealth Code 1, The Gift of Sacred Presence <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>Your Gate 20 presence, fused to your life force through the 20-34 channel of Charisma, gives you a quality of presence most practitioners simply don't have. It's what your testimonials keep reaching for, "on a whole different level," "the most magical experience in Reiki I have done." Presence like that converts. People book you because they felt something real in your field and want more of it.</p>
+<h5>How It Shows Up</h5><p>Every time a woman leaves your circle and signs up for your next thing before she's even home. Every person who experiences one sound bath and immediately wants the full training. Your presence is already doing the selling, the only question is how many people get close enough to feel it.</p>
+<h5>The Wealth Leak</h5><p>Your presence is your most powerful asset and it's mostly invisible online. You've outsourced social for years, and even now you do it as planned, polished content, which strips out the very thing that makes you magnetic. People who haven't met you in person have almost no way to feel your 20-34 charisma.</p>
+<h5>Wealth Activation</h5><ul><li>Move your visibility into live, present formats, lives, voice notes, talking to camera right after a circle.</li><li>Capture content like a channel, not a marketer. The raw, alive clip beats the polished, drained one.</li><li>Create free or low-cost ways for people to feel your presence directly before they buy the deeper work.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"My presence is my gift and my power. I let people feel me in real time, exactly as I am, and the right ones recognize the magic and come."</div></div>
+</div></details>
+<details class="exp"><summary>🤝 Wealth Code 2, The Gift of Belonging <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>Your Gate 37 community energy makes you a natural creator of belonging. People don't just learn from you, they feel part of something. Your Full Moon circles, your nature walks, the community women find in your courses, that's Gate 37. And belonging is the exact thing your soulmate client is starving for, which turns a one-time buyer into a loyal, returning member of your world.</p>
+<h5>How It Shows Up</h5><p>In the women who come back to circle month after month. In the way one course makes someone want all of them, for the community as much as the content. In the friends they bring because they want them to feel held too. Belonging creates retention and word-of-mouth no marketing budget can buy.</p>
+<h5>The Wealth Leak</h5><p>You give the belonging away without building it into something sustainable. Your circles create deep community, but much of it is free or one-off, with no recurring structure that turns that belonging into stable income. The loyalty you create every month leaks away because there's no container holding it.</p>
+<h5>Wealth Activation</h5><ul><li>Build a recurring community offer, a membership or ongoing circle, so the belonging has somewhere to live and support you back.</li><li>Create a clear next step out of every free gathering, so the belonging leads somewhere deeper.</li><li>Treat your circles and gatherings as the heart of your business model, not the extras.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"I create belonging wherever I go, and that is sacred work. I build containers that let people stay, so the community I create can hold me as I hold it."</div></div>
+</div></details>
+<details class="exp"><summary>🌍 Wealth Code 3, The Gift of Lived Authority <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>Your 6/2 profile and decades of direct experience, ceremony in Guatemala, training with Llyn Roberts, immersion across continents, give you an authority that can't be faked or fast-tracked. In a market full of weekend-trained teachers, you're the real thing, and that builds instant trust with the woman tired of surface-level teachers and longing for the genuine article.</p>
+<h5>How It Shows Up</h5><p>Every time someone hears your story and trusts you before you've explained a single technique. Every student who chooses your training over a cheaper one because they can feel you're the real thing. Your story does the trust-building that others have to manufacture with credentials.</p>
+<h5>The Wealth Leak</h5><p>Your story is barely told. Your Line 6 rooftop detachment and open-centre humility keep you from claiming your authority out loud, so the very thing that would build instant trust stays mostly hidden. You've earned a depth of credibility most teachers dream of, and you're under-using it.</p>
+<h5>Wealth Activation</h5><ul><li>Tell your story consistently and out loud, the travel, the ceremonies, the lineage. That's the trust-builder she needs.</li><li>Claim your mastery plainly. You're a Master teacher who lived this for decades, let your language reflect that.</li><li>Position your trainings around your unique lineage and journey, not as generic modalities anyone could teach.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"I walked this path for real, across decades and across the world. My experience is my authority, and I claim it without shrinking."</div></div>
+</div></details>
+<details class="exp"><summary>🤍 Wealth Code 4, The Gift of Deep Holding <span class="pl">+</span></summary>
+<div class="inner">
+<h5>What This Creates</h5><p>Your defined Solar Plexus, defined Will, and Gate 40 capacity to provide combine to let you hold people at a depth few practitioners can reach. Clients don't just feel worked on, they feel profoundly held, safe enough to fall apart. That deep holding is rare, and it's what makes people stay, return, and refer.</p>
+<h5>How It Shows Up</h5><p>In the testimonials calling you "love and light" and saying they felt so held. In the women who keep coming back because of how safe they feel with you. In the people who tell their friends "you have to experience her." Your depth of holding is your strongest retention and referral driver.</p>
+<h5>The Wealth Leak</h5><p>You hold everyone so deeply that you over-give and under-receive, and you don't price for the depth you provide. That's your Gate 40 and people-pleasing showing up as a money leak. You give world-class holding at undervalued prices, then you're exhausted and underpaid, wondering why.</p>
+<h5>Wealth Activation</h5><ul><li>Raise your prices to reflect the genuine depth you provide. You're not offering a standard session, you're offering something rare.</li><li>Build boundaries that protect your capacity to hold, including the Gate 40 rest your design requires.</li><li>Let yourself receive. The deep holding you give so freely is allowed to flow back to you in money, rest, and support.</li></ul>
+<div class="mantra"><div class="tag">Money Mantra</div><div class="txt">"The depth I hold for others is rare and real. I price for that depth, I protect my capacity to give it, and I let myself receive as fully as I give."</div></div>
+</div></details>
+<div class="bizbox">
+  <div class="tag">💎 How the Four Work Together</div>
+  <p>Your presence draws people in, your community makes them stay, your lived authority makes them trust you, and your deep holding makes them never want to leave. <b>Together they're one system: depth and belonging, not volume and hustle.</b> Every leak among them traces back to the same root, the over-giving. Close that, and all four codes start paying you back at once.</p>
+</div>
+`;
+</script>
+<script>
+/* 09 RHYTHM */
+CONTENT.rhythm=`
+<div class="eyebrow2">Your Ideal Working Rhythm ✦</div>
+<h2 class="title">A Week That <em>Works With You</em> 🌿</h2>
+<p class="intro">A practical setup for your week that works with your design instead of against it, with all your sensitivity, your need for solitude, and your provide-then-withdraw rhythm built in.</p>
+<h3 class="sec">Your Energy, Realistically</h3>
+<p class="body">As a Manifesting Generator you have genuine, sustainable energy, more than most people around you. When your Sacral is a yes, you can go deep and finish a circle energised. When you're doing misaligned work taken on from people-pleasing, even a little empties you. The exhaustion you've felt isn't from doing too much in general, it's from too much that's misaligned, plus skipping the rest your Gate 40 requires. Quality of yes matters more than quantity of work. 🔥</p>
+<p class="body">And this is the big one for you: you have four open centres and you're constantly holding people. Your open Head, Ajna, G, and Spleen all absorb what your clients release, their questions, fears, identity confusion, heaviness. That's part of why your work is so effective, but without intentional clearing you carry it all home as if it's yours. You almost certainly use your clearing tools more faithfully on clients than on yourself. That stops now.</p>
+<div class="practice">
+  <div class="tag">📅 A Weekly Rhythm Worth Trying</div>
+  <ul>
+    <li>Aim for three to four client- or community-facing days a week, not a packed five or six. The other days are for building, creating from your own well, and the regeneration your Gate 40 requires.</li>
+    <li>Book your most intensive work, deep ceremonies, heavy sessions, big trainings, when your energy is freshest, and don't stack them back to back.</li>
+    <li>Leave real gaps between sessions and after circles, 20 to 30 minutes minimum, to clear and return to yourself. Your four open centres need that space.</li>
+    <li>Protect at least one full day a week for solitude and recovery, your cave day. Block it before you fill the week with anyone else's needs. This is where your clarity about what YOU want lives.</li>
+    <li>Use solitude to come back to yourself and hear your own desires, separate from everyone else's. It's the exact medicine for the side-tracked feeling.</li>
+  </ul>
+</div>
+<div class="bizbox">
+  <div class="tag">📣 A Word on Content and Visibility</div>
+  <p>Your Throat is defined and wired to your Sacral through the 20-34 channel, so your content comes alive in real-time response, not from manufacturing posts on a schedule. <b>Capture first, create later: keep your voice memo and camera handy all week, record when you're genuinely lit up, then shape those moments into posts once or twice a week.</b> This is how someone who says she's terrible at social media becomes magnetic on it, by doing it the way her design actually works.</p>
+</div>
+<div class="practice stop">
+  <div class="tag">⚠️ Signs You're Working Against Your Design</div>
+  <ul>
+    <li>You finish a day of holding people feeling hollow and slightly not-yourself, rather than pleasantly tired. Your open centres absorbed more than you cleared, build in more clearing, not more willpower.</li>
+    <li>You've said yes to something and your energy drops every time you think about it. That dread is your Sacral registering a no you overrode to keep someone happy.</li>
+    <li>You feel scattered, foggy, and can't find your own thread. That's your open Head, Ajna, and G absorbing everyone's pressure and direction. The answer is solitude and clearing, not more input.</li>
+    <li>You're over-giving and quietly resentful that no one's providing for you. That's your Gate 40 and 37 shadow, the fix is to receive more and rest more, not give harder.</li>
+  </ul>
+</div>
+`;
+
+/* 10 PRACTICES & RITUALS */
+CONTENT.practices=`
+<div class="eyebrow2">Daily &amp; Weekly Practices ✦</div>
+<h2 class="title">Practices &amp; <em>Rituals</em> 🕯️</h2>
+<p class="intro">These are calibrated to your design, a Manifesting Generator with Emotional Authority, a 6/2 profile, five defined centres, and four open ones. Not generic habits, but small rituals that protect your energy, honor your gut, and keep you connected to what YOU want. 🕯️</p>
+<div class="tabhint"><span class="ar">✦</span> Six small practices, plus a custom EFT tapping script built for your design</div>
+<!-- 6 practice cards, each tied to a different facet of their chart. -->
+<div class="pgrid">
+  <div class="pcard"><div class="plabel">Morning · Open Centres</div><div class="ptitle">Yours First 🌅</div><ul><li>Before you touch your phone, give yourself 15 to 20 minutes that are entirely yours.</li><li>Ground in your own energy first, breath, nature, a Reiki self-practice.</li><li>This keeps you from absorbing everyone's noise before your day even starts.</li></ul></div>
+  <div class="pcard"><div class="plabel">Before Deciding · Emotional Authority</div><div class="ptitle">Sleep On It 🌊</div><ul><li>When asked for anything, say "let me feel into that and come back to you."</li><li>Notice the decision across a high, a low, and a neutral day.</li><li>Commit only to what still feels right once the wave has settled.</li></ul></div>
+  <div class="pcard"><div class="plabel">Any Choice · Defined Sacral</div><div class="ptitle">The Gut Check ⚡</div><ul><li>Pause, imagine actually doing the thing, and feel your body.</li><li>Expansion and warmth is a yes. Flat or contracted is a no.</li><li>Honour the yes, decline the no, even when no is uncomfortable.</li></ul></div>
+  <div class="pcard"><div class="plabel">Between Clients · Open Spleen</div><div class="ptitle">Clear What Isn't Yours 🕊️</div><ul><li>After every session and circle, take a few minutes to clear.</li><li>Wash your hands with intention, breathe out, use your own energy tools.</li><li>Signal that one container has closed before the next opens.</li></ul></div>
+  <div class="pcard"><div class="plabel">Weekly · Line 2 Hermit</div><div class="ptitle">Cave Day 🌙</div><ul><li>Protect one full day a week for solitude, before you fill the week.</li><li>No clients, minimal screens, real alone time.</li><li>This is where you hear your own desires again, separate from everyone's needs.</li></ul></div>
+  <div class="pcard"><div class="plabel">Capturing · 20-34 Channel</div><div class="ptitle">Voice Memo Magic 🎙️</div><ul><li>Keep your voice memo open all week.</li><li>When something lights you up, record it right then, even one sentence.</li><li>Shape those captured sparks into content later, when you're building.</li></ul></div>
+</div>
+<h3 class="sec">Your Custom EFT Tapping Script 🦋</h3>
+<!-- REWRITE THE EFT FOR THE CLIENT'S DESIGN. The setup line + round themes must target THEIR specific wounds (e.g. open Will = worth/pricing; open Solar Plexus = absorbed emotion; emotional authority = riding the wave). Never reuse another client's lines. -->
+<div class="eft-intro">
+  <p>EFT (tapping) calms your nervous system while you gently name what's true, so the body can release it. This script is built for <b>your</b> design: your open Spleen that holds on out of fear, your open G that lost itself in everyone else, and your Gate 40 and people-pleasing pattern of over-giving and never receiving. 🦋</p>
+  <p><b>How to use it:</b> Tap each point gently 5 to 7 times while saying the line. Do the setup three times first, then run the rounds.</p>
+</div>
+<div class="eft-round">The Setup (Karate Chop · say 3 times)</div>
+<div class="eft-setup"><span class="ename">Side of Hand</span><span class="eline">"Even though I've given so much of myself away that I've lost touch with what I want, and even though letting go feels unsafe, I deeply and completely love and accept myself."</span></div>
+<div class="eft-round">Round One: Releasing What Isn't Mine to Carry</div>
+<div class="eft-box">
+  <div class="eft-row"><span class="ename">Eyebrow</span><span class="eline">"All this fear I've been carrying."</span></div>
+  <div class="eft-row"><span class="ename">Side of Eye</span><span class="eline">"So much of it isn't even mine."</span></div>
+  <div class="eft-row"><span class="ename">Under Eye</span><span class="eline">"I've absorbed everyone else's energy for so long."</span></div>
+  <div class="eft-row"><span class="ename">Under Nose</span><span class="eline">"I've held on so tightly because letting go felt scary."</span></div>
+  <div class="eft-row"><span class="ename">Chin</span><span class="eline">"But I'm allowed to put down what was never mine."</span></div>
+  <div class="eft-row"><span class="ename">Collarbone</span><span class="eline">"It's safe for me to release now."</span></div>
+  <div class="eft-row"><span class="ename">Under Arm</span><span class="eline">"I don't have to hold everyone together to be safe."</span></div>
+  <div class="eft-row"><span class="ename">Top of Head</span><span class="eline">"I let go, gently, and I come back to myself."</span></div>
+</div>
+<div class="eft-round">Round Two: Coming Home to What I Want</div>
+<div class="eft-box">
+  <div class="eft-row"><span class="ename">Eyebrow</span><span class="eline">"I'm allowed to want what I want."</span></div>
+  <div class="eft-row"><span class="ename">Side of Eye</span><span class="eline">"My desires matter as much as everyone else's."</span></div>
+  <div class="eft-row"><span class="ename">Under Eye</span><span class="eline">"I have a gift that's rare and real."</span></div>
+  <div class="eft-row"><span class="ename">Under Nose</span><span class="eline">"Trish felt it. Kylie felt it. My people feel it."</span></div>
+  <div class="eft-row"><span class="ename">Chin</span><span class="eline">"I am the real thing, and I can claim it out loud."</span></div>
+  <div class="eft-row"><span class="ename">Collarbone</span><span class="eline">"I'm allowed to receive as fully as I give."</span></div>
+  <div class="eft-row"><span class="ename">Under Arm</span><span class="eline">"I give from my yes, then I let myself rest."</span></div>
+  <div class="eft-row"><span class="ename">Top of Head</span><span class="eline">"I'm coming home to the work I actually want to create."</span></div>
+</div>
+`;
+
+/* 11 MESSAGING */
+CONTENT.message=`
+<div class="eyebrow2">Your Magnetic Messaging ✦</div>
+<h2 class="title">How You <em>Magnetise Clients</em> 🧲</h2>
+<p class="intro">You said social media is your big struggle and that you've always had someone else handle it. Here's the truth: you're not bad at communicating. You have a defined Throat fused to your life force through the 20-34 channel of Charisma, one of the most magnetic voices in the whole system. The problem was the method, not you.</p>
+<div class="banner"><p>"You're not bad at this. You've just been doing it in a way that strips out the very thing that makes you magnetic, your live, present-moment self."</p></div>
+<p class="body">Your website leads with lines like "Discover the Shamanic Healer Within." Beautiful, but it speaks to the woman who already wants to become a shamanic healer. It doesn't stop the woman who just feels a strange, lonely calling she can't name. Closing that gap doesn't need a rebrand. It needs you, in your own present voice, naming what your soulmate client actually feels. 💫</p>
+<h3 class="sec">Your Voice</h3>
+<p class="body">Your voice is warm, grounded, sacred, and real, not slick or salesy. Because of your 20-34 channel, it's most magnetic live and in the moment, when your presence and words are fused. That's why you light up a room in person and why planned content has felt flat. So lean all the way in: a voice note, a live before or after a circle, talking to camera while you're still buzzing. Speak as the Master you are, plainly and warmly, from your own experience. Don't polish it, your realness is already more compelling than polished. 🔥</p>
+<h3 class="sec">What Makes You Different</h3>
+<p class="body">There are a lot of Reiki practitioners and sound healers. There are very few who hold your full range AND came to it through decades of lived experience and genuine lineage. But your single biggest differentiator is this: you don't just heal or teach, <b>you create belonging.</b> Most practitioners offer a service. You offer a home. For your soulmate client, whose deepest pain is feeling alone in her calling, master guidance held inside genuine community is something she can't find anywhere else.</p>
+<h3 class="sec">The Micro-Specific Advantage</h3>
+<p class="body">Direct replacements for language on your site right now. Read them out loud and notice which feels more like you, and more like the woman you're trying to reach.</p>
+<div class="swap">
+  <div class="h i">Instead Of</div><div class="h s">Say This Instead</div>
+  <div class="c left">"Discover the Shamanic Healer Within"</div><div class="c say">"Do you feel a calling to something deeper that no one around you understands? You're not imagining it. And you don't have to walk it alone."</div>
+  <div class="c left">"Unlock the ancient wisdom of the Earth and tap into your natural healing abilities"</div><div class="c say">"If you feel everything deeply, absorb everyone's energy, and quietly long to feel held by something greater, there's a place for you here."</div>
+  <div class="c left">"Deepen your spiritual connection and ignite your intuitive power"</div><div class="c say">"You've spent so long holding everyone else that you've lost yourself. This is where you come home, to spirit, to your gifts, and to a community that gets it."</div>
+  <div class="c left">"Become a certified Shamanic Healer"</div><div class="c say">"Step fully into the gift you've always known was in you, guided by someone who has walked this path for real, surrounded by people who see you."</div>
+</div>
+<div class="practice stop">
+  <div class="tag">⛔ What to STOP Saying</div>
+  <ul>
+    <li>Leading with "certification" and "training" before the person feels personally seen. That's for someone already sold on the path, not the woman just feeling the first pull.</li>
+    <li>Generic spiritual phrases like "unlock your potential" and "tap into ancient wisdom" that appear on hundreds of sites and name no specific ache.</li>
+    <li>Describing your offers mainly by what people will learn and do, rather than what they'll feel and who they'll become.</li>
+    <li>Hiding your own story and mastery behind humble, generic language. Your lived authority is your trust-builder, don't bury it.</li>
+  </ul>
+</div>
+<h3 class="sec">What to START Saying, By Open Centre</h3>
+<div class="cardgrid">
+  <div class="minicard"><div class="ix">🧭 From Your Open G-Centre</div><div class="ds">"You've given so much to everyone else that you've forgotten who you are. Let's find her again." · "You're not lost forever. You're just buried under everything you've been carrying."</div></div>
+  <div class="minicard"><div class="ix">💭 From Your Open Head &amp; Ajna</div><div class="ds">"If your mind never switches off and you've stopped trusting your own knowing, there's a different kind of space waiting." · "You don't need more answers. You need to feel spirit and trust what you already know."</div></div>
+  <div class="minicard"><div class="ix">🕊️ From Your Open Spleen</div><div class="ds">"If you absorb everyone's energy and carry fear that isn't even yours, you're not too much. You were just never taught how to clear and protect your gift." · "What you've held onto out of fear, you're allowed to put down."</div></div>
+  <div class="minicard"><div class="ix">🌙 From Your Cross</div><div class="ds">"Spirit has been with you the whole time. Let me help you feel it." · "You were never meant to walk this path alone. There's a circle of people here who feel exactly what you feel."</div></div>
+</div>
+<h3 class="sec">Content Themes That Convert</h3>
+<ul class="spark">
+<li><b>Feeling alone in a spiritual calling no one understands.</b> And the truth that she's not actually alone.</li>
+<li><b>Losing yourself in people-pleasing and caregiving.</b> The journey home to your own gifts and desires.</li>
+<li><b>Being a highly sensitive empath.</b> Why you absorb so much, and how to clear and protect your energy.</li>
+<li><b>What it actually feels like to be supported by spirit.</b> And how to deepen that connection through practice and ceremony.</li>
+<li><b>The power of community on the spiritual path.</b> Why you don't have to walk it alone.</li>
+</ul>
+<h3 class="sec">Your Content Formula</h3>
+<p class="body">Use this whenever you create, and remember, for you it's best spoken in the moment, not over-scripted.</p>
+<div class="formula">
+  <div class="step"><span class="lab">HOOK · name her exact ache</span><div class="ex">"You feel a pull toward something sacred, and the people around you just don't get it. So you've learned to keep it quiet."</div></div>
+  <div class="step"><span class="lab">AGITATE · name why she's stuck</span><div class="ex">"So you carry it alone. You absorb everyone's energy, you give and give, and somewhere along the way you lost the thread of your own calling."</div></div>
+  <div class="step"><span class="lab">REFRAME · a whole new way to see it</span><div class="ex">"That calling isn't too much, and you're not crazy for feeling it. Spirit has been reaching for you the whole time. You've just never had a guide who walked this path, or a community that felt like home."</div></div>
+  <div class="step"><span class="lab">INVITATION · one clear next step</span><div class="ex">"If something in you just exhaled reading this, come sit in our next circle. Link in bio."</div></div>
+</div>
+`;
+</script>
+<script>
+/* 11 LOW-TICKET OFFERS */
+CONTENT.offers=`
+<div class="eyebrow2">Your Low-Ticket Offers ✦</div>
+<h2 class="title">Your <em>Entry Points</em></h2>
+<p class="intro">Evergreen, self-led products that let the right woman taste your work at low risk, and give your Gate 40 design income that doesn't cost you live hours. They're built as a connected pathway: each lets a lonely, spiritually-hungry woman feel your presence and feel less alone, then points her toward your community. Tap each to open it.</p>
+<details class="exp" open><summary>🌙 Spirit Connection Meditation · $11 <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>What It Is</h5><p>A 15 to 20 minute guided audio journey combining your voice, a sound healing bed, and a Reiki-infused meditation, giving a sensitive, spiritually-longing woman her first real felt experience of connecting with spirit and feeling held.</p>
+  <h5>What They Get</h5><p>One downloadable audio with your spoken guidance, sound healing, and energy transmission, an opening that drops her out of her overwhelmed mind into her body, a meditation that gently opens her to spirit in your warm voice, a Reiki-infused closing that leaves her lighter, and a one-page guide for creating sacred space at home.</p>
+  <h5>Why It Works</h5><p>Her deepest ache is feeling alone in her longing. In 20 minutes, she feels accompanied, held, and connected, the exact thing she's been searching for. It's also a daily touchpoint: she spends regular time in your voice and field, so by the time she's ready for a circle, she already trusts you.</p>
+  <h5>Why It's Worth Far More Than $11</h5><p>This isn't a generic meditation with spiritual words layered on. It's created by a Master Shamanic Healer who knows how to actually transmit presence and energy through sound and voice. Someone who's tried free meditation apps will feel the difference immediately, because she's feeling your real presence, not a script.</p>
+</div></details>
+<details class="exp"><summary>🕊️ The Sensitive Soul's Toolkit · $33 <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>What It Is</h5><p>A three-part self-guided audio series for the highly sensitive, empathic woman who absorbs everyone's energy and feels overwhelmed by it. The natural next step after the meditation, giving her practical, sacred tools to clear and protect her energy.</p>
+  <h5>What They Get</h5><p>Three audio sessions: Clearing What Isn't Yours (releasing absorbed energy and fear), Protecting Your Energy (practices before draining situations), and Coming Home to Yourself (grounding back into her own energy and desires), plus a one-page reference guide with 60-second versions.</p>
+  <h5>Why It Works</h5><p>Most sensitive women have never been taught their overwhelm is manageable, or that their sensitivity is a gift. The first session alone often produces relief they've never felt, because no one ever showed them they could put down what they absorbed. That turns a curious listener into someone who trusts your expertise.</p>
+  <h5>Why It's Worth Far More Than $33</h5><p>These are real shamanic and energetic clearing and protection practices from a Master with genuine lineage, not vague self-care tips. For a woman who's felt overwhelmed for years, a toolkit that actually works is worth far more than the price.</p>
+</div></details>
+<details class="exp"><summary>✨ Your Personal Spirit Reading · $155 <span class="pl">+</span></summary>
+<div class="inner">
+  <h5>What It Is</h5><p>She completes a detailed intake about where she is on her path, what she longs for, and what's blocking her. Within 72 hours, you deliver a personalised written spirit reading, no live call needed. Pure personal guidance from a Master who reads energy and channels from genuine lineage.</p>
+  <h5>What They Get</h5><p>A detailed intake form, a personalised written reading delivered as a beautiful PDF, a reflection on what you sense and channel for her, guidance from spirit on her path that helps her feel seen and less alone, and a clear suggested next step into your world.</p>
+  <h5>Why It Works</h5><p>Some women aren't ready for a session yet, they want personal guidance first, someone who can see them to say they're not crazy, not alone, and their calling is real. This gives her exactly that at an accessible price, and gives you a clear picture of her before any deeper work.</p>
+  <h5>Why It's Worth Far More Than $155</h5><p>It's not an algorithm or template. It's a personal reading by a Master Shamanic Healer who's held thousands of people on their paths. For a woman who's felt unseen for years, being genuinely read and given a trustworthy next step is worth far more than the price.</p>
+</div></details>
+<div class="bizbox">
+  <div class="tag">🔗 How These Fit the Bigger Picture</div>
+  <p>The $11 meditation lets her feel you. The $33 toolkit builds trust in your expertise. The $155 reading gives her personal guidance. All three warm her up for your circles, group journey, and trainings, while generating income that doesn't cost you live hours. <b>Build the Spirit Connection Meditation first, it's the simplest to create and the gentlest first yes.</b></p>
+</div>
+`;
+
+/* 12 SIGNATURE PROGRAMS */
+CONTENT.programs=`
+<div class="eyebrow2">Your Signature Programs ✦</div>
+<h2 class="title">Programs Built <em>For How You Work</em> 🗝️</h2>
+<p class="intro">Three program options built for your modalities, your design, and the woman you're called to serve. Read all three, notice which one your Sacral says yes to most strongly, and build that one first. You don't need all three, you need one built well and filled. Tap each to open it.</p>
+<details class="exp" open><summary>1️⃣ Coming Home to Yourself <span class="pl">+</span></summary>
+<div class="inner">
+<h5>Structure</h5><ul><li>A six-week small-group journey for the sensitive, spiritually-longing woman who's lost herself and wants to come home to spirit, herself, and community.</li><li>Week by week: Arriving and Belonging · Clearing What Isn't Yours · Connecting to Spirit · Remembering Who You Are · Trusting Your Knowing · Walking Forward Together.</li><li>A small private group space between sessions, plus your Spirit Connection Meditation and Sensitive Soul's Toolkit included.</li></ul>
+<h5>Why This Works</h5><p>This is likely your most aligned starting point. It puts community at the centre, where your Gate 37 and your client's deepest longing both point. The group format delivers belonging AND lets you serve many women in one held container instead of depleting yourself one-on-one. Each woman heals through the circle itself, exactly how your design creates the most impact and income at once. And the cohort becomes a loyal community that returns and refers.</p>
+<div class="priceblock"><span class="plab">💎 Suggested Pricing</span><span class="pamt">$555 &rarr; $777</span><span class="pnote">priced so the right woman can say yes without months of deliberation</span></div>
+<div class="feel">"You don't have to find your way back to yourself alone. Come home, held by spirit, guided by someone who's walked it, surrounded by women who feel exactly what you feel."</div>
+</div></details>
+<details class="exp"><summary>2️⃣ The Sacred Path Training <span class="pl">+</span></summary>
+<div class="inner">
+<h5>Structure</h5><ul><li>Your existing Shamanic Reiki, sound, or plant medicine trainings, repositioned and held inside ongoing community, for the woman called to become a healer.</li><li>Reframed around the calling and the deep change it creates, not just the certificate, with your story and lineage woven through.</li><li>An ongoing community or mentorship container that continues after the intensive, so trainees join your lineage for the long term.</li></ul>
+<h5>Why This Works</h5><p>This honors your Line 6 as the role model and initiator, and monetises the mastery and lineage you already carry at a price that reflects their true value. For the woman called to become a healer, training with a Master who walked the path for real, inside a community she belongs to, is far more compelling than a standalone weekend course. Trainees become your most loyal people and strongest referral source.</p>
+<div class="priceblock"><span class="plab">💎 Suggested Pricing</span><span class="pamt">$1,500 &rarr; $3,000</span><span class="pnote">reflects your mastery, lineage, and the ongoing community</span></div>
+<div class="feel">"This isn't just a certification. It's an initiation into a lineage, a calling, and a community, guided by someone who lived every step of this path before she ever taught it."</div>
+</div></details>
+<details class="exp"><summary>3️⃣ The Inner Circle <span class="pl">+</span></summary>
+<div class="inner">
+<h5>Structure</h5><ul><li>An ongoing monthly membership community for women who want to keep being held, keep connecting to spirit, and keep belonging after they've experienced your work.</li><li>A monthly online Full Moon circle or sound bath, a private community space, and a monthly teaching or practice drop.</li><li>Member-only access or discounts to your trainings and personal healings, plus occasional live presence from you.</li></ul>
+<h5>Why This Works</h5><p>This is the single best answer to your Gate 40 over-giving and your Gate 37 belonging, because it turns the community you naturally create into predictable recurring income. It serves many women in one container, gives the belonging you create a permanent home, and costs you relatively little energy per member because the community does much of the holding. That's how your design is meant to create wealth, through belonging at scale.</p>
+<div class="priceblock"><span class="plab">💎 Suggested Pricing</span><span class="pamt">$44 &rarr; $88 / month</span><span class="pnote">recurring revenue that stabilises your income and your energy</span></div>
+<div class="feel">"A place to belong, every single month. Spirit, community, and support, so you never have to walk your path alone again."</div>
+</div></details>
+`;
+</script>
+<script>
+/* MONEY PATH */
+CONTENT.money=`
+<div class="eyebrow2">Path to $10K to $20K Months ✦</div>
+<h2 class="title">The Numbers, <em>Your Way</em> 📈</h2>
+<p class="intro">Concrete money that fits your design, no giant audience, no daily posting, no hustle. Three routes, built around community and depth, likely blended over time.</p>
+<p class="body">These figures are illustrative, built from your real offers, not promises. Your actual prices come from your worth and your market. What they show is what becomes possible as the layers come together, especially once you're working from your own yes. 💫</p>
+<div class="rev">
+  <div class="rt">Model One · What's Possible Right Now</div>
+  <div class="line"><span>Personal healings ($155 × 8)</span><span>$1,240</span></div>
+  <div class="line"><span>Personal Spirit Reading ($155 × 3)</span><span>$465</span></div>
+  <div class="line"><span>Monthly paid circle ($33 × 20)</span><span>$660</span></div>
+  <div class="line"><span>Sensitive Soul's Toolkit ($33 × 10)</span><span>$330</span></div>
+  <div class="total">≈ $2,695 / month (from what you already do)</div>
+</div>
+<div class="rev">
+  <div class="rt">Model Two · With Your Group Journey</div>
+  <div class="line"><span>Coming Home journey ($666 × 8 women)</span><span>$5,328</span></div>
+  <div class="line"><span>Personal healings ($155 × 6)</span><span>$930</span></div>
+  <div class="line"><span>Spirit Connection Meditation ($11 × 30)</span><span>$330</span></div>
+  <div class="line"><span>Toolkit + Spirit Readings</span><span>$960</span></div>
+  <div class="total">≈ $7,548 / month (one container, many women)</div>
+</div>
+<div class="rev">
+  <div class="rt">Model Three · The Full Practice</div>
+  <div class="line"><span>Inner Circle membership ($66 × 80)</span><span>$5,280</span></div>
+  <div class="line"><span>Coming Home journey ($666 × 10)</span><span>$6,660</span></div>
+  <div class="line"><span>Sacred Path Training ($2,000 × 2)</span><span>$4,000</span></div>
+  <div class="line"><span>Healings + low-ticket (passive)</span><span>$2,100+</span></div>
+  <div class="total">≈ $18,000+ / month (all layers working together)</div>
+</div>
+<h3 class="sec">The Path, Step by Step</h3>
+<ul>
+  <li><b>First, Be Felt.</b> Get one free circle or short meditation into the world so women can experience your presence. Everything in your funnel starts with someone feeling you. Keep it simple and spoken.</li>
+  <li><b>Next, Light-Touch Income.</b> Record the Spirit Connection Meditation and set up the Personal Spirit Reading. Low-effort, high-trust offers that start generating income without costing live hours.</li>
+  <li><b>Then, Your Signature Container.</b> Build and fill one round of Coming Home to Yourself. This is your design's sweet spot, pour your focus here. One well-held group is the foundation of everything.</li>
+  <li><b>Ongoing, Recurring and Deep.</b> Open the Inner Circle membership to the women who don't want it to end, and position your trainings as the Sacred Path. Now all the layers work together.</li>
+</ul>
+`;
+</script>
+<script>
+/* 15 NICHE */
+CONTENT.niche=`
+<div class="eyebrow2">Your Possible Niche ✦</div>
+<h2 class="title">Naming What You <em>Actually Do</em> 🎯</h2>
+<p class="intro">Your niche is a signal, not a cage. It's defined by what you carry and who you're built to serve, not by which modality you're using that day. Here are a couple of framings to feel into. Notice which one your Sacral leans toward, the right one will feel like relief, not a box. 💫</p>
+<div class="duo">
+  <div class="bigcard">
+    <h3>Option A · The Guide Home</h3>
+    <p>You help sensitive, spiritually-longing women who feel alone in their calling come home, to spirit, to themselves, and to a community where they finally belong.</p>
+    <p>This leads with the woman and her ache, not the modality. It pulls in the much larger group who feel the calling but would never search for "shamanic training," and it's the truest description of what your whole chart is built for.</p>
+  </div>
+  <div class="bigcard">
+    <h3>Option B · The Lineage Holder</h3>
+    <p>You initiate women who feel called to heal, and to become healers, into a genuine shamanic lineage, held inside real community and guided by a Master who walked the path for real.</p>
+    <p>This leads with your authority and your trainings. It speaks to the woman already sure she wants to train, and honors your Line 6 role as the example and initiator. A narrower door, but a powerful one.</p>
+  </div>
+</div>
+<p class="body">There's also an integrated version that holds both: you welcome women in through connection and belonging (Option A), and the ones who feel the deeper call to train naturally move toward your lineage work (Option B). You don't have to choose today. Sit with each, read them out loud, and feel which direction has warmth in it. Let your authority decide over time, not your head in this moment. 🌙</p>
+<h3 class="sec">Two Niche Statements to Try On</h3>
+<div class="feel">"I help sensitive, spiritually-awakening women who feel alone in their calling come home to spirit, to themselves, and to a community where they finally belong, through shamanic healing, sound, and sacred ceremony, guided by someone who has walked this path for real."</div>
+<div class="feel">"I guide sensitive souls who feel a deep calling they can't explain back into connection, with spirit, with their own gifts, and with a circle of people who understand them, so they never have to walk their path alone again."</div>
+<h3 class="sec">Who You Serve Now vs Who It's Built For</h3>
+<div class="ba">
+  <div class="h b">Who You Serve Now</div><div class="h a">Who It's Truly Built For</div>
+  <div class="c left">People already searching for "shamanic healer training" and certification</div><div class="c">The woman who feels a lonely, nameless calling and would never search for a course yet</div>
+  <div class="c left">Those who already know they want the modality</div><div class="c">Those who just want to feel less alone and connected to spirit again</div>
+  <div class="c left">A narrower group at the certification door</div><div class="c">A much larger group of sensitive, longing women underneath it</div>
+  <div class="c left">Led to by the technique and the qualification</div><div class="c">Led to by the feeling, the belonging, and being truly seen</div>
+</div>
+<div class="bizbox">
+  <div class="tag">💡 A Note on Choosing</div>
+  <p>Here's the gentle truth, Amanda: the pull to lead with what others want, the training, the certification, the modality, is the same pull that's had you focused on everyone else's needs instead of your own. Leading with YOUR truth, the connection and belonging you love creating, isn't just better marketing. <b>It's you coming home to what you actually want to build.</b> The full Niche and Soulmate Client document gets built once the framing lands, so take your time and let your gut choose.</p>
+</div>
+`;
+
+/* 16 USE WITH AI */
+CONTENT.ai=`
+<div class="eyebrow2">How to Use Your Blueprint with AI ✦</div>
+<h2 class="title">Your AI <em>Co-Pilot</em> 🤖</h2>
+<p class="intro">Here's the direct answer to the social media struggle you named. You don't have to become a content marketer, and you don't have to keep outsourcing your voice. AI becomes the helper that turns your spoken, present-moment ideas into posts, captions, and emails, so the only part you do is the part you're brilliant at, being present and speaking from your yes. Set it up once with the instruction below. 💫</p>
+<!-- The copyable master instruction. KEEP id="aiPrompt" and the #copyBtn below — the JS copy handler depends on them. -->
+<div class="prompt">
+  <div class="ptext" id="aiPrompt">You are helping me with my business, School of Reiki / Shamanic Reiki Australia. Here's who I am so everything you help me with fits me.
+
+My name is Amanda Malskaitis. I am a Master Shamanic Healer and teacher, trained by Llyn Roberts, with decades of lived experience including ceremony with Mayan elders in Guatemala and immersion across India, South America, South Africa, Hawaii, and Bali. I offer Shamanic Reiki, sound healing, plant medicine (cacao, rape), drum and rattle making, Full Moon circles, and community gatherings. I work with sensitive, spiritually-longing women who feel alone in their calling, who have lost themselves in people-pleasing and caregiving, and who ache to feel connected to spirit, to themselves, and to a community that understands them. Some feel called to become healers themselves.
+
+My Human Design: Manifesting Generator, 6/2 profile (Role Model and Hermit), Emotional Authority. Left Angle Cross of Duality (20/34 | 37/40). Defined centres: Throat, Will, Solar Plexus, Sacral, Root. Open centres: Head, Ajna, G-Centre, Spleen. My Throat is fused to my Sacral through the 20-34 channel of Charisma, so my voice is most magnetic when it's live and in the present moment, not over-scripted.
+
+My voice is warm, grounded, sacred, and real, like a wise friend who has walked the path, never slick or salesy. Keep everything simple, warm, and human, with tasteful emojis. When you write for me: no em dashes, American spelling, no coaching jargon, no "transformation" buzzwords, nothing that sounds AI-generated. Write the way I speak, to a human. Reference my actual business, my offers, and my real community so it feels like you truly know me. Lead with the specific change my work creates, feeling connected, held, and no longer alone, not the names of my modalities. When something could apply to any healer, make it more specific to me and to the lonely, spiritually-longing woman I serve.</div>
+  <button id="copyBtn">Copy Instruction ✦</button>
+</div>
+<div class="practice">
+  <div class="tag">✨ Ways to Use It</div>
+  <ul>
+    <li><b>Content.</b> Speak a rough voice memo after a circle, paste the transcript, and ask it to shape it into a post using your HOOK, AGITATE, REFRAME, INVITATION formula, in your voice.</li>
+    <li><b>Offers and launches.</b> Draft sales pages and email sequences for Coming Home to Yourself, the Inner Circle, or your trainings, already aimed at your soulmate client.</li>
+    <li><b>Decisions.</b> Ask it to reflect a choice back to you with clear questions, so you can feel your Emotional Authority's answer over a day instead of deciding on the spot.</li>
+    <li><b>Messaging.</b> Paste any caption and ask it to flag anything generic, anything that sounds like every other healer instead of like you.</li>
+  </ul>
+</div>
+<h3 class="sec">Prompts You Can Copy &amp; Use 📋</h3>
+<p class="body">These are built for your exact design and your soulmate client. Tap copy, paste into your Claude Project, and fill in the brackets.</p>
+<!-- PROMPT CARDS: each needs a UNIQUE id on .pctext (p1..pN) and a matching data-copy on its button. The copy JS pairs them by id. Keep them sequential. -->
+<div class="promptcard"><div class="pchead"><span class="pccat">Content &amp; Captions</span><span class="pcname">Voice Memo to Post</span></div><div class="pctext" id="p1">Here's a rough voice memo I recorded after a circle: [paste your transcript or rough thoughts]. Shape it into an Instagram caption in my voice, warm, grounded, real, no em dashes, American spelling, no jargon. Use my formula: hook that names my soulmate client's exact ache, agitate why she's stuck, reframe into a new way of seeing it, then one clear invitation. Speak to the sensitive, spiritually-longing woman who feels alone in her calling.</div><div class="pcfoot"><button class="pccopy" data-copy="p1">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Content &amp; Captions</span><span class="pcname">Five-Day Theme Series</span></div><div class="pctext" id="p2">Create a five-day content series on the theme of [losing yourself in people-pleasing / feeling alone in a spiritual calling / learning to protect your sensitive energy]. Give me one post per day that builds on the last, each in my voice with a hook and a gentle invitation. Speak to my soulmate client and keep it warm and real, no coach jargon, no em dashes.</div><div class="pcfoot"><button class="pccopy" data-copy="p2">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Emails</span><span class="pcname">Nurture After a Freebie</span></div><div class="pctext" id="p3">Write a warm nurture email to someone who just downloaded my Spirit Connection Meditation. Welcome her, acknowledge the longing that brought her here, share a little of my story and presence, and gently point her toward [my next free circle / the Sensitive Soul's Toolkit]. My voice, no salesy language, no em dashes, American spelling.</div><div class="pcfoot"><button class="pccopy" data-copy="p3">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Offer Copy</span><span class="pcname">Sales Page for a Program</span></div><div class="pctext" id="p4">Write the sales page for [Coming Home to Yourself / the Inner Circle / the Sacred Path Training]. Structure it: name my soulmate client's ache, why nothing else has worked for her, what this offer is and what's included, who it's for, and a warm invitation to join. Lead with the change and the belonging, not the modality names. My voice throughout, no jargon, no em dashes.</div><div class="pcfoot"><button class="pccopy" data-copy="p4">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Community</span><span class="pcname">Circle Invitation</span></div><div class="pctext" id="p5">Write a warm invitation to my next online Full Moon circle for my community space. Make it feel sacred and personal, name what she'll feel (held, connected, not alone), keep it short and present, and end with one simple way to join. My voice, warm and real, no em dashes, American spelling.</div><div class="pcfoot"><button class="pccopy" data-copy="p5">Copy prompt ✦</button></div></div>
+<div class="promptcard"><div class="pchead"><span class="pccat">Launch</span><span class="pcname">Seven-Post Launch Sequence</span></div><div class="pctext" id="p6">Create a seven-post launch sequence for [offer name], with a post-by-post breakdown. Move from naming the ache, to telling my story, to sharing what's possible, to client belonging, to the invitation and a close. Each post in my voice, speaking to my soulmate client, no coach jargon, no em dashes, American spelling. Remind me which posts are best recorded as a live or voice note.</div><div class="pcfoot"><button class="pccopy" data-copy="p6">Copy prompt ✦</button></div></div>
+`;
+
+/* 17 CLOSE */
+CONTENT.close=`
+<div class="eyebrow2">How to Use This Blueprint ✦</div>
+<h2 class="title">Where to <em>Go From Here</em> 🌙</h2>
+<p class="intro">You have the whole map now. Here's how to actually use it, instead of reading it once and filing it away. Small, gentle, one step at a time, exactly how your design likes to move.</p>
+<div class="banner"><p>"The business you've been trying to build for everyone else is allowed to be built for you. That's not selfish, Amanda. That's coming home."</p></div>
+<h3 class="sec">Start With Your Anchors</h3>
+<p class="body">Go back to your anchor statements in the Welcome section and read them whenever the noise gets loud, especially when you catch yourself drifting back into pleasing everyone else. Then pick the one shift that feels most alive in your body right now. Don't pick with your head. Let your Sacral choose the thing that makes you lean in, and start there. 💫</p>
+<div class="practice">
+  <div class="tag">🧭 A Simple Way In</div>
+  <ul>
+    <li><b>Read it once, fully, then return one tab at a time.</b> You don't have to absorb it all at once. Let it be a companion you come back to.</li>
+    <li><b>Pick your one next move.</b> Most likely: get one free circle or short meditation out so women can feel your presence. One real step beats ten planned ones.</li>
+    <li><b>Run your decisions through your Emotional Authority, not your head.</b> Sleep on the big ones. Let clarity arrive across the wave instead of on the spot.</li>
+    <li><b>Use the AI instruction</b> in your Use With AI tab so visibility stops costing you so much energy, and your voice gets to stay yours.</li>
+    <li><b>Protect your rhythm</b> as you grow. Provide, then withdraw. Your cave day and your clearing aren't extras, they're what make all of this sustainable.</li>
+  </ul>
+</div>
+<div class="bizbox">
+  <div class="tag">📚 A Note on Your Companion Documents</div>
+  <p>This blueprint is the foundation. Alongside it you have your Niche and Soulmate Client document, which goes deeper on exactly who you serve and how to speak to her once your framing lands, and your Claude AI Guide, which walks you through setting up AI as your content helper. <b>Keep all three close and let them work as a set, so you're never staring at a blank page wondering what to say.</b></p>
+</div>
+<div class="cta">
+  <h3>Ready?</h3>
+  <p>You came into this carrying the weight of everyone else's needs, side-tracked and quietly aching to remember what YOU want to create. You leave with a map that shows you how you're wired, who you're truly built to serve, and the truth that the connection and belonging you've given everyone else is the very thing your business is meant to be built around. The gift was never the problem. You just forgot to point it at your own yes. The right women are searching for you right now. 🌙</p>
+  <a href="https://shamanicreiki.com.au/" target="_blank" rel="noopener">Step Into Your Aligned Business ✦</a>
+</div>
+<footer>
+  <div class="sig">Soul led, and spirit held. Always. I believe in you. To living our dreams.</div>
+  <div>Aurailia · School of Reiki · shamanicreiki.com.au</div>
+</footer>
+`;
+</script>
+<script>
+/* ===== NAV + RENDER ===== */
+const TABS=[
+  {id:"start",   n:"01", label:"Start Here"},
+  {id:"welcome", n:"02", label:"Welcome"},
+  {id:"design",  n:"03", label:"Your Design"},
+  {id:"cross",   n:"04", label:"Soul Purpose"},
+  {id:"open",    n:"05", label:"Open Centres"},
+  {id:"defined", n:"06", label:"Defined Centres"},
+  {id:"client",  n:"07", label:"Soulmate Client"},
+  {id:"wealth",  n:"08", label:"Wealth Codes"},
+  {id:"rhythm",  n:"09", label:"Working Rhythm"},
+  {id:"practices",n:"10", label:"Practices & Rituals"},
+  {id:"message", n:"11", label:"Magnetic Messaging"},
+  {id:"offers",  n:"12", label:"Low-Ticket Offer"},
+  {id:"programs",n:"13", label:"Signature Programs"},
+  {id:"money",   n:"14", label:"Path to $10–20K"},
+  {id:"niche",   n:"15", label:"Your Niche"},
+  {id:"ai",      n:"16", label:"Use With AI"},
+  {id:"close",   n:"17", label:"How to Use This"}
+];
+
+const navlist=document.getElementById('navlist');
+const mtabs=document.getElementById('mtabs');
+const panels=document.getElementById('panels');
+const idbar=document.querySelector('.idbar');
+
+// build the special HOME panel first (not part of the nav tabs)
+const homePanel=document.createElement('section');
+homePanel.className='panel home';
+homePanel.id='panel-home';
+homePanel.innerHTML=CONTENT.home;
+panels.appendChild(homePanel);
+
+TABS.forEach((t,i)=>{
+  const b=document.createElement('button');
+  b.innerHTML=`<span class="nx">${t.n}</span> ${t.label}`;
+  b.dataset.id=t.id; b.onclick=()=>activate(t.id);
+  navlist.appendChild(b);
+
+  const m=document.createElement('button');
+  m.className='mtab'; m.textContent=t.label; m.dataset.id=t.id; m.onclick=()=>activate(t.id);
+  mtabs.appendChild(m);
+
+  const p=document.createElement('section');
+  p.className='panel'; p.id='panel-'+t.id;
+  p.innerHTML=CONTENT[t.id]||('<h2 class="title">'+t.label+'</h2>');
+  panels.appendChild(p);
+});
+
+function activate(id){
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+id));
+  navlist.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+  mtabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.id===id));
+  // hide the sticky identity bar on the home screen (it already states the type there)
+  if(idbar) idbar.style.display = (id==='home') ? 'none' : '';
+  // center the active mobile tab WITHIN its own strip (horizontal only) — never scroll the page
+  const am=mtabs.querySelector('button.active');
+  if(am){
+    const target=Math.max(0, am.offsetLeft-(mtabs.clientWidth/2)+(am.offsetWidth/2));
+    try{ mtabs.scrollLeft=target; }catch(e){}
+  }
+  // jump to the top instantly — scroll both the window (mobile) and the content column (desktop)
+  try{ window.scrollTo(0,0); }catch(e){}
+  try{ const c=document.querySelector('.content'); if(c) c.scrollTop=0; }catch(e){}
+}
+function goHome(){ activate('home'); }
+
+/* delegated click handling (robust against injected innerHTML + sandbox CSP that blocks inline onclick) */
+document.addEventListener('click',e=>{
+  if(e.target.closest('#brandHome,#mbrandHome')){ goHome(); return; }
+  if(e.target.closest('#homeStartBtn')){ activate('start'); return; }
+  if(e.target.closest('#copyBtn')){ copyPrompt(); return; }
+  const pc=e.target.closest('.pccopy');
+  if(pc){
+    const src=document.getElementById(pc.dataset.copy);
+    if(src){
+      const txt=src.innerText;
+      const done=()=>{const o=pc.textContent;pc.textContent='Copied ✓';pc.classList.add('copied');setTimeout(()=>{pc.textContent=o;pc.classList.remove('copied');},2000);};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+      else fallbackCopy(txt,done);
+    }
+    return;
+  }
+});
+
+/* sub-tab switching — shared by desktop buttons and mobile dropdown */
+function showSub(sub){
+  // find the panel that contains this subpanel
+  const target=document.getElementById('sub-'+sub);
+  if(!target)return;
+  const panel=target.closest('.panel');
+  // toggle panels
+  panel.querySelectorAll('.subpanel').forEach(sp=>sp.classList.toggle('active',sp.id==='sub-'+sub));
+  // sync desktop buttons
+  panel.querySelectorAll('.subtab').forEach(x=>x.classList.toggle('active',x.dataset.sub===sub));
+  // sync mobile dropdown
+  panel.querySelectorAll('.subnav-select select').forEach(sel=>{
+    if([...sel.options].some(o=>o.value===sub)) sel.value=sub;
+  });
+}
+function selectSub(sub){ showSub(sub); }
+/* mobile sub-tab dropdowns (delegated, since panels are injected via innerHTML) */
+document.addEventListener('change',e=>{
+  const sel=e.target.closest('.subnav-dd');
+  if(!sel)return;
+  showSub(sel.value);
+});
+document.addEventListener('click',e=>{
+  const st=e.target.closest('.subtab');
+  if(!st)return;
+  showSub(st.dataset.sub);
+});
+
+/* copy prompt */
+function copyPrompt(){
+  const txt=document.getElementById('aiPrompt').innerText;
+  const btn=document.getElementById('copyBtn');
+  const done=()=>{btn.textContent='Copied ✓';btn.classList.add('copied');setTimeout(()=>{btn.textContent='Copy Instruction ✦';btn.classList.remove('copied');},2000);};
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(done).catch(()=>fallbackCopy(txt,done));}
+  else fallbackCopy(txt,done);
+}
+function fallbackCopy(txt,done){
+  const ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(ta);
+}
+
+/* to top (throttled with rAF; tracks the scrolling element — window on mobile, .content on desktop) */
+const toTop=document.getElementById('toTop');
+const contentEl=document.querySelector('.content');
+function curScroll(){ return (contentEl && contentEl.scrollHeight>contentEl.clientHeight+4) ? contentEl.scrollTop : window.scrollY; }
+let scrollTicking=false;
+function onScroll(){
+  if(scrollTicking)return;
+  scrollTicking=true;
+  requestAnimationFrame(()=>{ toTop.classList.toggle('show',curScroll()>500); scrollTicking=false; });
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+if(contentEl) contentEl.addEventListener('scroll',onScroll,{passive:true});
+toTop.onclick=()=>{ window.scrollTo(0,0); if(contentEl) contentEl.scrollTop=0; };
+
+/* init */
+activate('home');
+</script>
+</body>
+</html>
